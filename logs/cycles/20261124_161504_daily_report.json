@@ -1,0 +1,47 @@
+{
+ "run_type": "daily_report",
+ "started_et": "2026-11-24T16:15:04-05:00",
+ "risk_limits_version": 6,
+ "orchestrator": "desktop tools/run_cycle.py",
+ "outcome": "REPORTED",
+ "reason": "daily report",
+ "cycle_id": "2026-11-24/daily_report",
+ "auditor": {
+  "message": "Run type: daily_report.",
+  "attempts": [
+   {
+    "session_id": "sess_00whys79llwchvwuwh2u",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: daily_report\nsession_date: 2026-11-24\nquote_ts_ms: 1795554000190\nmarket_state: AFTER_HOURS_BEGIN\nverdict: APPROVE\nreason: within_limits\nequity: 104683.121\ncash: 33428.301\nchange_vs_reference_usd: 4683.121\nchange_vs_reference_pct: 4.683121\ndistance_to_derisk_usd: 9683.121\ndistance_to_kill_usd: 12683.121\npositions: QQQ 61 sh 38843.58 usd; TQQQ 706 sh 32405.4 usd\nQQQ_equivalent_usd: 136059.78\nQQQ_equivalent_exposure: 1.29973\nrisk_mode: normal",
+    "started_et": "2026-11-24T16:15:04.218002-05:00"
+   }
+  ]
+ },
+ "audit": {
+  "run_type": "daily_report",
+  "session_date": "2026-11-24",
+  "quote_ts_ms": "1795554000190",
+  "market_state": "AFTER_HOURS_BEGIN",
+  "verdict": "APPROVE",
+  "reason": "within_limits",
+  "equity": "104683.121",
+  "cash": "33428.301",
+  "change_vs_reference_usd": "4683.121",
+  "change_vs_reference_pct": "4.683121",
+  "distance_to_derisk_usd": "9683.121",
+  "distance_to_kill_usd": "12683.121",
+  "positions": "QQQ 61 sh 38843.58 usd; TQQQ 706 sh 32405.4 usd",
+  "qqq_equivalent_usd": "136059.78",
+  "qqq_equivalent_exposure": "1.29973",
+  "risk_mode": "normal"
+ },
+ "verdict": "APPROVE",
+ "equity": 104683.121,
+ "risk_mode_reported": "normal",
+ "finished_et": "2026-11-24T16:15:23-05:00",
+ "seconds": 19.5
+}

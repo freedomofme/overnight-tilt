@@ -1,0 +1,184 @@
+{
+  "task": "TASK021 Part B - read-only Forward cloud-watch research",
+  "status": "INCOMPLETE_RUN_EVIDENCE",
+  "generated_at_utc": "2026-11-25T15:13:39Z",
+  "generated_at_et": "2026-11-25T10:13:39-05:00",
+  "scope": {
+    "workspace": "/Users/huang/AI_project/moomoo-qoder-challenge",
+    "research_only": true,
+    "repository_files_edited": false,
+    "network_authorization": "Only tools/qca.py read-only Forward schedule/run APIs were authorized and used.",
+    "network_calls_made": [
+      "GET /schedules (via qca schedule list, without identity)",
+      "GET /schedules (via qca schedule list, with recorded identity)"
+    ],
+    "no_network_calls_made_to": [
+      "MCP moomoo order/account tools",
+      "MCP Forward/session tools",
+      "Schedule mutation endpoints",
+      "Session creation or event endpoints",
+      "Any direct HTTP endpoint outside tools/qca.py"
+    ],
+    "requested_period": "Every schedule run since 2026-11-20 America/New_York",
+    "period_boundary": "2026-11-20T00:00:00-05:00 / 2026-11-20T05:00:00Z",
+    "repository_observations": "logs/cycles/*.json and logs/decision_log.jsonl",
+    "desktop_filename_timezone": "America/New_York (ET)"
+  },
+  "schedules": [
+    {
+      "id": "sched_297303dd8bf66fd820fdda6e",
+      "name": "moomoo-cloud-risk-watch",
+      "identity_id": "idn_967d26fac17269791757a810",
+      "template_id": "tmpl_2926c2a70e0c237f830318f2",
+      "environment_id": "env_00vzie5x85jwh479vzqw",
+      "status": "active",
+      "created_at": "2026-11-20T16:45:33Z",
+      "updated_at": "2026-11-24T20:30:00Z",
+      "enabled": null,
+      "enabled_note": "Fresh API summary returned status=active but no enabled boolean; active is not converted into enabled=true.",
+      "created_at_et": "2026-11-20T11:45:33-05:00",
+      "updated_at_et": "2026-11-24T15:30:00-05:00",
+      "observed_at_utc": "2026-11-25T15:13:38Z",
+      "cadence": {
+        "reported": "Weekdays 10:30-15:30 America/New_York, hourly",
+        "source": "/Users/huang/AI_project/moomoo-qoder-challenge/README.md:64",
+        "evidence_level": "Local documentation; not fresh remote trigger-policy readback",
+        "remote_trigger_policy": null,
+        "availability": "qca schedule list omits trigger_policy, and qca has no schedule-detail command"
+      },
+      "matching_readback_count": 2
+    },
+    {
+      "id": "sched_d25f507e33213f90356db6fb",
+      "name": "moomoo-cloud-daily-report",
+      "identity_id": "idn_967d26fac17269791757a810",
+      "template_id": "tmpl_2926c2a70e0c237f830318f2",
+      "environment_id": "env_00vzie5x85jwh479vzqw",
+      "status": "active",
+      "created_at": "2026-11-20T16:45:33Z",
+      "updated_at": "2026-11-24T21:20:00Z",
+      "enabled": null,
+      "enabled_note": "Fresh API summary returned status=active but no enabled boolean; active is not converted into enabled=true.",
+      "created_at_et": "2026-11-20T11:45:33-05:00",
+      "updated_at_et": "2026-11-24T16:20:00-05:00",
+      "observed_at_utc": "2026-11-25T15:13:38Z",
+      "cadence": {
+        "reported": "Weekdays 16:20 America/New_York",
+        "source": "/Users/huang/AI_project/moomoo-qoder-challenge/README.md:65",
+        "evidence_level": "Local documentation; not fresh remote trigger-policy readback",
+        "remote_trigger_policy": null,
+        "availability": "qca schedule list omits trigger_policy, and qca has no schedule-detail command"
+      },
+      "matching_readback_count": 2
+    }
+  ],
+  "run_discovery": {
+    "status": "BLOCKED_BY_UNSUPPORTED_QCA_RUN_LISTING",
+    "run_listing_supported": false,
+    "supported_run_read": "python3 tools/qca.py runs get <run_id> --identity <identity_id>",
+    "missing_capability": "The inspected qca CLI has no command that lists or filters /schedule_runs. `runs get` requires a known run_id. Schedule IDs and desktop Session IDs are not valid substitutes.",
+    "internal_client_capability_note": "qca.py internally calls /schedule_runs only in `ledger pull`, which is not run-only: it reads sessions/events, appends to logs/decision_log.jsonl, and writes logs/state.json. It also rejects these auditor-only schedules because it requires the historical Coordinator template. That command was not used.",
+    "date_filter_supported": false,
+    "invented_commands_used": false,
+    "known_cloud_run_ids": [],
+    "known_cloud_run_id_search_scope": "Repository text/source/log/report files up to 20 MB, excluding .git",
+    "run_listing_evidence": "The discovered top-level help lists only whoami, identity, vault, template, session, schedule, runs, and ledger. Schedule exposes only create, list, pause, unpause, and run-now. Runs exposes only get. Source inspection confirms no list-runs CLI.",
+    "counts": {
+      "fired": null,
+      "finished": null,
+      "failed": null,
+      "stalled": null
+    },
+    "counts_availability": "Unavailable, not zero. No actual cloud run inventory was exposed, so no run-status count can be computed without invention.",
+    "runs": [],
+    "runs_availability": "Unavailable: no run IDs, scheduled timestamps, start/end timestamps, statuses, errors, or run-reported equity could be obtained.",
+    "failure_preservation": "No cloud failure is recorded here because no cloud run record was accessible. This must not be read as zero failures or proof of reliable operation."
+  },
+  "comparisons": {
+    "availability": "Unavailable without cloud run timestamps and cloud-reported equity.",
+    "method": "For each available cloud equity observation, select the desktop observation with the smallest absolute time gap, using the desktop auditor quote_ts_ms when available and cycle finished_et otherwise. Delta = cloud equity minus desktop equity; report signed gap in seconds.",
+    "pairs": [],
+    "pair_count": 0,
+    "agreement_assessment": "Unavailable; neither agreement nor disagreement is asserted.",
+    "desktop_observation_count": 33,
+    "desktop_observation_note": "These are source observations only. None is counted as a cloud comparison. The corrected 20261120_114013 detail retains outcome EXECUTOR_DECLINED and is not treated as a fill."
+  },
+  "credits": {
+    "available": false,
+    "cost": null,
+    "currency": null,
+    "reason": "No inspected qca schedule/run summary or authorized response exposes credit usage or cost. Unavailable, not zero."
+  },
+  "failures_and_limitations": [
+    "Actual cloud run inventory, run statuses/errors, fired/finished/failed/stalled counts, and run-reported equity are unavailable because the authorized qca CLI cannot list schedule runs and no run IDs are locally recorded.",
+    "Fresh schedule summaries omit trigger_policy and an enabled boolean. Both return status=active; cadence is supported only by README.md and is not a fresh trigger-policy readback.",
+    "Cloud/desktop equity comparisons and deltas cannot be produced without cloud run equity.",
+    "Credit cost is unavailable and is not inferred.",
+    "Schedule created_at/updated_at values are preserved as schedule metadata, not counted as runs.",
+    "The lack of accessible failure records is not evidence that no run failed or stalled.",
+    "No schedule, session, order, account, or repository mutation was performed."
+  ],
+  "raw_cli_evidence": {
+    "note": "qca output is already sanitized by qca.py. No token or environment was read or printed by the research harness.",
+    "help_commands": [
+      {
+        "command": "python3 tools/qca.py --help",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"help\": \"usage: qca [-h] [--dry-run]\\n           {whoami,identity,vault,template,session,schedule,runs,ledger} ...\\n\\nSmall Forward client; dry-run performs no HTTP or file writes\\n\\npositional arguments:\\n  {whoami,identity,vault,template,session,schedule,runs,ledger}\\n\\noptional arguments:\\n  -h, --help            show this help message and exit\\n  --dry-run\\n\"}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 tools/qca.py schedule --help",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"help\": \"usage: qca schedule [-h] [--dry-run] {create,list,pause,unpause,run-now} ...\\n\\npositional arguments:\\n  {create,list,pause,unpause,run-now}\\n\\noptional arguments:\\n  -h, --help            show this help message and exit\\n  --dry-run\\n\"}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 tools/qca.py schedule list --help",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"help\": \"usage: qca schedule list [-h] [--dry-run] [--identity IDENTITY]\\n\\noptional arguments:\\n  -h, --help           show this help message and exit\\n  --dry-run\\n  --identity IDENTITY\\n\"}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 tools/qca.py runs --help",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"help\": \"usage: qca runs [-h] [--dry-run] {get} ...\\n\\npositional arguments:\\n  {get}\\n\\noptional arguments:\\n  -h, --help  show this help message and exit\\n  --dry-run\\n\"}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 tools/qca.py runs get --help",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"help\": \"usage: qca runs get [-h] [--dry-run] [--identity IDENTITY] run_id\\n\\npositional arguments:\\n  run_id\\n\\noptional arguments:\\n  -h, --help           show this help message and exit\\n  --dry-run\\n  --identity IDENTITY\\n\"}\n",
+        "stderr": ""
+      }
+    ],
+    "schedule_list_commands": [
+      {
+        "command": "python3 tools/qca.py schedule list",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"id\": \"sched_297303dd8bf66fd820fdda6e\", \"name\": \"moomoo-cloud-risk-watch\", \"identity_id\": \"idn_967d26fac17269791757a810\", \"template_id\": \"tmpl_2926c2a70e0c237f830318f2\", \"environment_id\": \"env_00vzie5x85jwh479vzqw\", \"status\": \"active\", \"created_at\": \"2026-11-20T16:45:33Z\", \"updated_at\": \"2026-11-24T20:30:00Z\"}\n{\"id\": \"sched_d25f507e33213f90356db6fb\", \"name\": \"moomoo-cloud-daily-report\", \"identity_id\": \"idn_967d26fac17269791757a810\", \"template_id\": \"tmpl_2926c2a70e0c237f830318f2\", \"environment_id\": \"env_00vzie5x85jwh479vzqw\", \"status\": \"active\", \"created_at\": \"2026-11-20T16:45:33Z\", \"updated_at\": \"2026-11-24T21:20:00Z\"}\n",
+        "stderr": ""
+      },
+      {
+        "command": "python3 tools/qca.py schedule list --identity idn_967d26fac17269791757a810",
+        "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+        "exit_code": 0,
+        "stdout": "{\"id\": \"sched_297303dd8bf66fd820fdda6e\", \"name\": \"moomoo-cloud-risk-watch\", \"identity_id\": \"idn_967d26fac17269791757a810\", \"template_id\": \"tmpl_2926c2a70e0c237f830318f2\", \"environment_id\": \"env_00vzie5x85jwh479vzqw\", \"status\": \"active\", \"created_at\": \"2026-11-20T16:45:33Z\", \"updated_at\": \"2026-11-24T20:30:00Z\"}\n{\"id\": \"sched_d25f507e33213f90356db6fb\", \"name\": \"moomoo-cloud-daily-report\", \"identity_id\": \"idn_967d26fac17269791757a810\", \"template_id\": \"tmpl_2926c2a70e0c237f830318f2\", \"environment_id\": \"env_00vzie5x85jwh479vzqw\", \"status\": \"active\", \"created_at\": \"2026-11-20T16:45:33Z\", \"updated_at\": \"2026-11-24T21:20:00Z\"}\n",
+        "stderr": ""
+      }
+    ],
+    "no_network_dry_run_request_shape_probe": {
+      "command": "python3 tools/qca.py runs get __help_only_nonexistent_run__ --dry-run",
+      "working_directory": "/Users/huang/AI_project/moomoo-qoder-challenge",
+      "exit_code": 0,
+      "stdout": "{\"method\": \"GET\", \"url\": \"https://api.qoder.com/api/v1/forward/schedule_runs/__help_only_nonexistent_run__?\", \"body\": null, \"headers\": {\"Authorization\": \"<REDACTED>\", \"Content-Type\": \"application/json\"}}\n",
+      "stderr": ""
+    }
+  }
+}

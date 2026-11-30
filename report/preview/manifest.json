@@ -1,0 +1,58 @@
+{
+  "task": "020",
+  "kind": "Browser-rendered SVG-based HTML; not Keynote or PowerPoint renders",
+  "native_pptx_rendered": false,
+  "native_render_attempt": {
+    "application": "Keynote",
+    "method": "osascript: open PPTX, export slide images as PNG, close saving no",
+    "requested_output": "report/preview/keynote/",
+    "result": "AppleEvent timeout (-1712) at open; subsequent read-only document and window queries also timed out",
+    "permission_refusal_observed": false,
+    "native_pngs_produced": 0,
+    "opened_exported_closed_verified": false,
+    "root_cause": "Unverified; no permissions, processes or application settings changed"
+  },
+  "slides": [
+    "slide-01-html.png",
+    "slide-02-html.png",
+    "slide-03-html.png",
+    "slide-04-html.png",
+    "slide-05-html.png",
+    "slide-06-html.png",
+    "slide-07-html.png",
+    "slide-08-html.png",
+    "slide-09-html.png",
+    "slide-10-html.png",
+    "slide-11-html.png",
+    "slide-12-html.png"
+  ],
+  "slide_css_dimensions": [1280, 720],
+  "slide_png_dimensions": [2560, 1440],
+  "keyboard_navigation": "ArrowRight moved from slide 1 to slide 2; ArrowLeft at slide 1 and ArrowRight at slide 12 stayed within bounds.",
+  "review": "All twelve final HTML slides visually inspected individually. Enlarged opening idea, moved title rules clear of descenders, shortened the backtest caveat, improved small warning-text contrast and put the amber loss value on an ink inset. No visible overflow or collisions in these previews; native application rendering remains unverified.",
+  "report_section": {
+    "image": "qoder-mobile.png",
+    "viewport_width": 525,
+    "section_order": ["architecture", "qoder", "risk"],
+    "horizontal_overflow": false,
+    "console_errors_or_warnings": 0,
+    "test_count_displayed": 302
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "count": 302,
+    "seconds": 4.728,
+    "result": "OK",
+    "output": "020-tests.txt",
+    "basis": "Executed offline suite; no cloud or account validation",
+    "geometry": "Editable primitives, safe margins, Arial >=12pt, title clearance, text fit/overlap, native charts, 12 slides and 300 seconds notes",
+    "contrast_floor": "3:1 for large text; 4.4:1 for smaller text, retaining the prescribed muted-on-page palette (4.43:1). Not a WCAG certification."
+  },
+  "source_sha256": {
+    "report/overnight-tilt-draft.pptx": "1923ea74fa4f15ef5bcecf451b60649ccf4a6bfee5a862bc122842c931acd0f0",
+    "report/pitch-preview.html": "0dc0290638ca806bef695d46dd2f5463ced01af4d8cd3052b822e9d1e6299ca6",
+    "report/pitch-content.json": "7fe73c7b85f081fc31feaba4817398a318efac4cb82ccfc03938c912eaa58a82",
+    "report/data.json": "2820e63241db2c7ff0ba7cac072e6f2fbb5b59efaac8ad6aa141bba27af653d3"
+  },
+  "historical_preview": "report-mobile.png is the unchanged TASK017 snapshot, not a TASK020 screenshot."
+}

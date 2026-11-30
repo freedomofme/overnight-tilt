@@ -1,0 +1,113 @@
+{
+  "task": "TASK021",
+  "status": "PARTIAL",
+  "recorded_at_utc": "2026-11-25T16:02:01.679330+00:00",
+  "scope": "Offline generators and saved owner-authorized read-only evidence; no orders, strategy/limit/prompt/runtime/scheduler changes or installs.",
+  "saved_cycle_count": 33,
+  "latest_saved_cycle_started_et": "2026-11-25T10:00:02-05:00",
+  "coverage_note": "Nov25 review ends at the latest saved morning HOLD; no evening/report or completed account close is inferred from the current date.",
+  "focused_tests": {
+    "ran": 122,
+    "passed": 122,
+    "status": "OK",
+    "output": "report/preview/021-focused-tests.txt"
+  },
+  "full_suite": {
+    "ran": 370,
+    "passed": 369,
+    "module_load_errors": 1,
+    "status": "FAILED",
+    "reason": "test_pitch_design cannot import pptx; its actual native cases were not run",
+    "output": "report/preview/021-tests.txt"
+  },
+  "native_pptx": {
+    "rebuilt": false,
+    "unchanged_vs_HEAD": true,
+    "reason": "ModuleNotFoundError: No module named 'pptx'; presentation skill unavailable",
+    "sha256": "1923ea74fa4f15ef5bcecf451b60649ccf4a6bfee5a862bc122842c931acd0f0"
+  },
+  "browser": {
+    "server": "local Python http.server on 127.0.0.1:8765",
+    "report_daily_rows": 4,
+    "research_table_rows": [
+      12,
+      9,
+      3
+    ],
+    "cycle_filter_all_declined_restored": [
+      33,
+      1,
+      33
+    ],
+    "responsive_width_css_px": 525,
+    "page_horizontal_overflow": false,
+    "svg_slides": 12,
+    "nonblank_svg_text_bounds_issues": [],
+    "future_candidate_only": true,
+    "unchanged_pptx_banner": true,
+    "dom_keyboard_before_after": [
+      "slide-8",
+      "slide-9"
+    ],
+    "native_keyboard_event_effect_verified": false,
+    "console_errors_warnings": [],
+    "earlier_slide_11_image_viewed": "report/preview/021-slide-11-html.png",
+    "new_research_screenshot": "unavailable: in-app browser viewport hidden; no new screenshot claimed"
+  },
+  "cloud_watch": {
+    "active_saved_schedules": 2,
+    "run_counts": null,
+    "equity_comparison": null,
+    "credits": null,
+    "reason": "Authorized qca CLI does not enumerate schedule run IDs; no bypass or reschedule"
+  },
+  "protected_sha256": {
+    "STRATEGY.md": "828bcc4a5c9ddcbd338746ec9fecb48d05d520a38197eb6d8b7ef7efb44687ac",
+    "risk_limits.yaml": "9c621751013dffbfbdb7b130a556812806b82b2b7549509aec786f31605829ed",
+    "AGENTS.md": "0642176f062478928a91ceb1e1244c719dfa2ff804f6e4145568d99d56db15ef",
+    "handoff/NEXT.md": "ead76fd104761f26cade2d781d15b9b4862d69aaf79b51f417168d2f5f621711",
+    "handoff/PROTOCOL.md": "ef78c27bfb5daffe48e824e750491ddd01cc01b1bcd4f96b8e662c88a41d4130",
+    "tools/run_cycle.py": "a876e8509fa2ebcdf5dc747a1549f42b8452f037777cab48212843c05ecfe59d",
+    "tools/qca.py": "a5f426a7333a229bc44103cfdaa12d70c09b2d843c3118b6225111b8fbcf6d1d",
+    "report/overnight-tilt-draft.pptx": "1923ea74fa4f15ef5bcecf451b60649ccf4a6bfee5a862bc122842c931acd0f0",
+    "agents/coordinator.md": "9e8f3be85292a41ddeca46499010f771059bce41d5c556f7a1cc4265db53f6a9",
+    "agents/deployed/coordinator.md": "0d54ca8e98859c8d56b57ed49f44dc7d9ebd7ea0ae50d275bbdd857dc72e77d6",
+    "agents/deployed/executor.md": "f6951ec77bfc699ea0e3212b96289759a68af8447ce9c02ce09e19b5409b200c",
+    "agents/deployed/researcher.md": "fb4e8310718bd029d972d4d06ef66911d5ed757ec1688839283d3413f6f4406b",
+    "agents/deployed/risk_auditor.md": "3f96ab65d85261af81301b738fb4e2f8429b0eb271f1bb6388b5d0bc5dfeda42",
+    "agents/executor.md": "3273ebb7e0589130ae6544414b23897c8ebf32213565088eab4d486f23e46c46",
+    "agents/researcher.md": "618c1904583c144d0f9a0f2e80e07843c3878992894a5eb9c6f0036a39d1037c",
+    "agents/risk_auditor.md": "8019b4e78bca8feaefcc506b7a38cd573ced851b34a00c7fbedb8fc88d33e08b"
+  },
+  "artifact_sha256": {
+    "tools/build_daily_review.py": "f5bad1b3b354dd3dee957a100d2645d6c8e085e7919398fbfdb9cf93ec6944f8",
+    "tools/build_report_data.py": "468894ab32c5989146b82a3002e38f0e9c2e340ae87dc1fe3f10a07a613b4514",
+    "tools/build_pitch.py": "25ba5a863c0bd2db68379a5d53734588b1e555ae4cf670c8a712768069cd4f2a",
+    "tools/report_template.html": "7dd9079ca850a574666de56d01a245827681627df910d9b06a8d482d78913f8b",
+    "tests/test_daily_review.py": "3d91ea6651c7af05420e5ad011e6f01e5fbad1752d5831cf6acb6bc83557dff0",
+    "tests/test_report_data.py": "d779ce446c6111235a44dd11e570573c68094c969560067bd5f5ce01ecf1fb71",
+    "tests/test_pitch_preview.py": "7d36a8d1d9ed8da3456170dd4f6e4aa1695c916d5dd6944fd7acf07a2e7d762c",
+    "tests/test_backtest_vol_scaled.py": "fd3968fd2d281e95deeebfd94e71dc12bab79842efea1794fc7e5e04bb2bd516",
+    "evidence/backtest_vol_scaled.py": "2a134f5aac76f1dddb732de7f30baf97e9f6d812cb9c52c65ea9ba88dd37e94b",
+    "evidence/backtest_vol_scaled.json": "c659c83e53ef5fb556861ed9b4f0b0f6c779285255d267aa887aeec44e85abeb",
+    "evidence/backtest_vol_scaled.txt": "030934db1fdac823c1d0a6fd47b9444cea480f0bfcd5a2c152ff9e24f9da2f30",
+    "evidence/task021-market-readback.json": "2e7df1877172937a468c802c843816ae7d8e88a5c54b8b36dd92714c8c1b746d",
+    "evidence/task021-cloud-watch.json": "b2afb16f752cd577355e5f94a13a66ad2a523769c1ce8675ef780008cc99552b",
+    "evidence/task021-qqq-history.csv": "4f93cffe41fef19f3f79b35981e912c8c6379131cd61d8e731b08f7b32f9e906",
+    "evidence/task021-qqq-history.json": "bcfa14b94558a49a24a3dc2f2c529ad1b9066bd7b36c92f5e83af8d0ad130837",
+    "report/data.json": "ac2a31886289e235522648817da56e9732323ca00eceab96b324e9934dec189c",
+    "report/index.html": "d36f3b8e89e921393811af71ed54efeddb2616dba883ad7ce28ecea54953e8b1",
+    "report/pitch-content.json": "eb679e26ad57998637ca57dff2474e8fcc510fc65967aad89ef70692cb6bb46a",
+    "report/pitch-preview.html": "a6207c02477585b5957ca18f1830c7166569922ccc1ad46b320fb998b4508a70",
+    "report/preview/021-tests.txt": "bc68880e627b189c6737f007f729c08a26bad38b533379346a2bdefd3735019b",
+    "report/preview/021-focused-tests.txt": "d363580d54491ff401dc6089ea852f9e3c314239922c7bd9c883cb0195dab57b",
+    "report/preview/021-slide-11-html.png": "2dffe52a9c552c55c9b11d285cc9815d4d078b26b180b29e737544a75ba48fe6",
+    "reviews/2026-11-20.md": "fd26d7fc171a2f34dccc22f6caa6ce68261b49cf646785a68fc77ab71321ea34",
+    "reviews/2026-11-23.md": "c030bd72eae80182eadc45ff67b832f8c15e6bc74ef2c3bcb0b92ff2729ea608",
+    "reviews/2026-11-24.md": "051c273e9dc2e8fcc0806d8e233b7fd7e901616d79f07bcd6b46cbd0437a52ec",
+    "reviews/2026-11-25.md": "c479f3fed2387130d9152d4db914cd662b9e23d3e425b171138ffb07d21f50be",
+    "reviews/cloud-watch.md": "efd5a132e5b8b7815617f81ce6b7a048d371aa3b88c89e54e516fd8764d892d3",
+    "reviews/daily-review.json": "17fb2cc1e6320a6bd5614cd4f5334e4f6b4d7a845e520fe744459e1150baca76",
+    "reviews/postmortem-volatility.md": "be41065f48445b3f4a0f7ca6153179cbb951eba564294680f5a958f8ae24bcf5"
+  }
+}

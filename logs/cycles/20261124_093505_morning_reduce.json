@@ -1,0 +1,136 @@
+{
+ "run_type": "morning_reduce",
+ "started_et": "2026-11-24T09:35:05-05:00",
+ "risk_limits_version": 6,
+ "orchestrator": "desktop tools/run_cycle.py",
+ "outcome": "EXECUTED",
+ "reason": "COMPLETE",
+ "cycle_id": "2026-11-24/morning_reduce",
+ "researcher": {
+  "message": "Run type: morning_reduce. Reply with the lines your prompt defines.",
+  "attempts": [
+   {
+    "session_id": "sess_00wgz3ogktts1utcnzjg",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: morning_reduce\nsession_date: 2026-11-24\nquote_ts_ms: 1795530910115\nlast_close: 651.03\nlast_close_date: 2026-11-23\nprevious_close: 608.45\nprevious_close_date: 2026-11-20\nprior_day_gain: 0.06998\ntrend_on: true\nskip_intraday: true\ncore_target_exposure: 0\ndata_problems: none",
+    "started_et": "2026-11-24T09:35:05.438379-05:00"
+   }
+  ]
+ },
+ "research": {
+  "run_type": "morning_reduce",
+  "session_date": "2026-11-24",
+  "quote_ts_ms": "1795530910115",
+  "last_close": "651.03",
+  "last_close_date": "2026-11-23",
+  "previous_close": "608.45",
+  "previous_close_date": "2026-11-20",
+  "prior_day_gain": "0.06998",
+  "trend_on": "true",
+  "skip_intraday": "true",
+  "core_target_exposure": "0",
+  "data_problems": "none"
+ },
+ "prior_day_gain": 0.069981,
+ "exposure": 0.0,
+ "auditor": {
+  "message": "Run type: morning_reduce.\nrun_type: morning_reduce\nsession_date: 2026-11-24\nquote_ts_ms: 1795530910115\nlast_close: 651.03\nlast_close_date: 2026-11-23\nprevious_close: 608.45\nprevious_close_date: 2026-11-20\nprior_day_gain: 0.06998\ntrend_on: true\nskip_intraday: true\ncore_target_exposure: 0\ndata_problems: none",
+  "attempts": [
+   {
+    "session_id": "sess_00wgz49oks5q8fdp55sv",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: morning_reduce\nsession_date: 2026-11-24\nquote_ts_ms: 1795530922832\nmarket_state: AFTERNOON\nverdict: APPROVE\nreason: within_limits\ntarget_QQQ_usd: 0\ntarget_TQQQ_usd: 0\nequity: 104340.198\ncash: 35490.644\npositions: QQQ 59 sh 37619.58 usd; TQQQ 678 sh 31225.29 usd\nrisk_mode: normal",
+    "started_et": "2026-11-24T09:35:16.479817-05:00"
+   }
+  ]
+ },
+ "audit": {
+  "run_type": "morning_reduce",
+  "session_date": "2026-11-24",
+  "quote_ts_ms": "1795530922832",
+  "market_state": "AFTERNOON",
+  "verdict": "APPROVE",
+  "reason": "within_limits",
+  "target_qqq_usd": "0",
+  "target_tqqq_usd": "0",
+  "equity": "104340.198",
+  "cash": "35490.644",
+  "positions": "QQQ 59 sh 37619.58 usd; TQQQ 678 sh 31225.29 usd",
+  "risk_mode": "normal"
+ },
+ "verdict": "APPROVE",
+ "equity": 104340.198,
+ "risk_mode_reported": "normal",
+ "risk_mode": "normal",
+ "targets_usd": {
+  "QQQ": 0.0,
+  "TQQQ": 0.0
+ },
+ "zeroed_positions_usd": {
+  "QQQ": 37619.58,
+  "TQQQ": 31225.29
+ },
+ "planned_changes_usd": {
+  "QQQ": -37619.58,
+  "TQQQ": -31225.29
+ },
+ "approval_started_et": "2026-11-24T09:35:16.479817-05:00",
+ "approval_age_seconds": 17.201278,
+ "executor": {
+  "message": "cycle_id: 2026-11-24/morning_reduce\nRisk auditor approval for this cycle, copied unchanged from the auditor's reply and re-checked in code:\nverdict: APPROVE\nreason: within_limits\nrisk_mode: normal\nequity: 104340.198\ntarget_QQQ_usd: 0.00\ntarget_TQQQ_usd: 0.00",
+  "attempts": [
+   {
+    "session_id": "sess_00wgz56u3a7lsckb57e3",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "order: QQQ SELL qty=59 limit=637.61 status=FILLED filled_qty=59 fill_price=638.02 order_id=3133141 bid=637.61 ask=637.63 quote_ts_ms=1795530953623\norder: TQQQ SELL qty=678 limit=46.13 status=FILLED filled_qty=678 fill_price=46.13 order_id=3133144 bid=46.13 ask=46.14 quote_ts_ms=1795530968493\ncash_after: 104407.861\nequity_after: 104407.861\npositions_after: QQQ 0; TQQQ 0\nbatch_status: COMPLETE",
+    "started_et": "2026-11-24T09:35:33.681205-05:00"
+   }
+  ]
+ },
+ "execution_text": "order: QQQ SELL qty=59 limit=637.61 status=FILLED filled_qty=59 fill_price=638.02 order_id=3133141 bid=637.61 ask=637.63 quote_ts_ms=1795530953623\norder: TQQQ SELL qty=678 limit=46.13 status=FILLED filled_qty=678 fill_price=46.13 order_id=3133144 bid=46.13 ask=46.14 quote_ts_ms=1795530968493\ncash_after: 104407.861\nequity_after: 104407.861\npositions_after: QQQ 0; TQQQ 0\nbatch_status: COMPLETE",
+ "execution": {
+  "batch_status": "COMPLETE",
+  "cash_after": "104407.861",
+  "equity_after": "104407.861",
+  "positions_after": "QQQ 0; TQQQ 0"
+ },
+ "orders": [
+  "order: QQQ SELL qty=59 limit=637.61 status=FILLED filled_qty=59 fill_price=638.02 order_id=3133141 bid=637.61 ask=637.63 quote_ts_ms=1795530953623",
+  "order: TQQQ SELL qty=678 limit=46.13 status=FILLED filled_qty=678 fill_price=46.13 order_id=3133144 bid=46.13 ask=46.14 quote_ts_ms=1795530968493"
+ ],
+ "verification": {
+  "status": "MATCH",
+  "positions": "none",
+  "equity": 104407.861,
+  "differences": {}
+ },
+ "verification_auditor": {
+  "message": "Run type: risk_check.",
+  "attempts": [
+   {
+    "session_id": "sess_00wgzam74enswmhx6wnf",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: risk_check\nsession_date: 2026-11-24\nquote_ts_ms: 1795531039334\nmarket_state: AFTERNOON\nverdict: APPROVE\nreason: within_limits\nequity: 104407.861\ncash: 104407.861\npositions: none\nrisk_mode: normal",
+    "started_et": "2026-11-24T09:37:15.030496-05:00"
+   }
+  ]
+ },
+ "finished_et": "2026-11-24T09:37:25-05:00",
+ "seconds": 140.2
+}

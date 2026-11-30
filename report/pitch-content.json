@@ -1,0 +1,933 @@
+[
+  {
+    "title": "More Nasdaq risk overnight.\nLess during the day.",
+    "body": [
+      "1.30× overnight; 0.40× intraday, only while the trend is up.",
+      "Skip the cash session after a gain above 1.50%.",
+      "Paper funds; no borrowing, shorts or options."
+    ],
+    "source": "STRATEGY.md §§1,3 · report/data.json → limits_snapshot",
+    "source_short": "STRATEGY §§1,3 · limits snapshot",
+    "notes": "20 seconds. Give the strategy in one sentence, then the switch and skip rule. The small stock basket is disabled.",
+    "kind": "title",
+    "chips": [
+      [
+        "1.30× overnight",
+        "While the trend is up"
+      ],
+      [
+        "0.40× intraday",
+        "Skip after a >1.50% gain"
+      ],
+      [
+        "3 cloud agents",
+        "Code-verified handoffs"
+      ]
+    ]
+  },
+  {
+    "title": "The backtest favours\nour risk-adjusted exposure.",
+    "body": [],
+    "source": "STRATEGY.md §1 · report/data.json → backtest (2010+)",
+    "source_short": "Backtest · 2010+ exposure model",
+    "notes": "25 seconds. Compare the three data-sourced Sharpe values. This historical exposure model excludes costs, ETF tracking, caps and agent execution.",
+    "kind": "backtest",
+    "table": [
+      [
+        "Our overnight tilt",
+        "+18.50%",
+        "+15.70%",
+        "1.18"
+      ],
+      [
+        "Buy and hold",
+        "+18.90%",
+        "+20.70%",
+        "0.91"
+      ],
+      [
+        "Maximum leverage",
+        "+30.70%",
+        "+36.50%",
+        "0.84"
+      ]
+    ]
+  },
+  {
+    "title": "The competition's fee rule\nmakes the tilt affordable.",
+    "body": [
+      "The rule charges a flat stock or ETF order fee.",
+      "Two round trips cost about four dollars on a $100,000 account.",
+      "Few scheduled rebalances; ignore gaps below $1,500.",
+      "Real commissions and slippage made this unattractive in our own account."
+    ],
+    "source": "STRATEGY.md §1 · report/data.json → limits_snapshot.competition_rules / core",
+    "source_short": "STRATEGY §1 · competition fee rules",
+    "notes": "25 seconds. The fixed fee rule is a reason for choosing this competition, not a guarantee that execution slippage is small.",
+    "kind": "fee",
+    "fee": 0.99
+  },
+  {
+    "title": "We refused trades without\nevidence or enough time.",
+    "body": [
+      "No options, maximum leverage or unvalidated stock factors.",
+      "Breakouts and index dip-buying did not pass our research.",
+      "The stock basket's 16.5-minute screen was too slow; we disabled it.",
+      "No new evening build on the final half-day."
+    ],
+    "source": "STRATEGY.md §§2,3 · report/data.json → strategy / failures",
+    "source_short": "STRATEGY §§2,3 · failed ideas archive",
+    "notes": "25 seconds. Failed ideas remain in the evidence archive; we did not select them after seeing competition results.",
+    "kind": "rejections",
+    "tiles": [
+      [
+        "Options",
+        "Outside our chosen scope."
+      ],
+      [
+        "Maximum leverage",
+        "Lower risk-adjusted result."
+      ],
+      [
+        "Breakout picking",
+        "Research did not pass."
+      ],
+      [
+        "Stock factors",
+        "Not validated."
+      ],
+      [
+        "Index dip-buying",
+        "No convincing edge."
+      ],
+      [
+        "Slow stock screen",
+        "16.5 minutes; disabled."
+      ]
+    ]
+  },
+  {
+    "title": "Code hands off; only the Executor\ncan place orders.",
+    "body": [],
+    "source": "report/data.json → architecture · tools/run_cycle.py",
+    "source_short": "Architecture · run_cycle.py",
+    "notes": "30 seconds. Desktop code verifies exposure and targets before each handoff. Three specialist cloud roles have separate tool permissions; post-execution verification uses another auditor session. Read-only cloud watches cannot trade; desktop downtime leaves positions exposed.",
+    "kind": "architecture"
+  },
+  {
+    "title": "Loss rules halve targets\nat $95,000.",
+    "body": [],
+    "source": "report/data.json → limits_snapshot / risk_controls",
+    "source_short": "Limits snapshot · fresh paper-account checks",
+    "notes": "25 seconds. Targets halve at the reduction level and go to zero at the exit level. Account identity, whole shares and approval are also required. Tests check code guards, not every runtime failure scenario.",
+    "kind": "risk",
+    "equity": 103247.862,
+    "derisk": 95000,
+    "kill": 92000,
+    "cap": 39000,
+    "cards": [
+      [
+        "$95,000",
+        "Halve normal targets\nRecheck each run"
+      ],
+      [
+        "$92,000",
+        "Sell holdings\nNo new buys"
+      ],
+      [
+        "Cash only",
+        "$39,000 per ticker\n20 orders/day · 8 positions"
+      ]
+    ]
+  },
+  {
+    "title": "The account at every check:\ngains can reverse quickly.",
+    "body": [],
+    "source": "report/data.json → orders / equity_observations · latest recorded checks; equal spacing",
+    "source_short": "Account checks through latest session · equal spacing · time proxies",
+    "notes": "30 seconds. The full account-check sequence includes independent post-execution audit marks when supplied. The first two buy markers describe the initial build, not the only trades. Dates identify each session; equal spacing is not elapsed time. Refer to full run logs for later fills and cancellation. The latest session may be partial.",
+    "kind": "equity",
+    "fill_text": "62 QQQ @ $623.71 · 727 TQQQ @ $41.13",
+    "points": [
+      [
+        "11/20",
+        99997
+      ],
+      [
+        "",
+        99997
+      ],
+      [
+        "",
+        99997
+      ],
+      [
+        "",
+        99980
+      ],
+      [
+        "",
+        99937
+      ],
+      [
+        "",
+        99952
+      ],
+      [
+        "",
+        100014
+      ],
+      [
+        "",
+        99797
+      ],
+      [
+        "",
+        99873
+      ],
+      [
+        "",
+        99429
+      ],
+      [
+        "",
+        99186
+      ],
+      [
+        "",
+        99234
+      ],
+      [
+        "",
+        99539
+      ],
+      [
+        "11/23",
+        107276
+      ],
+      [
+        "",
+        107552
+      ],
+      [
+        "",
+        107502
+      ],
+      [
+        "",
+        107519
+      ],
+      [
+        "",
+        107491
+      ],
+      [
+        "",
+        107592
+      ],
+      [
+        "",
+        107582
+      ],
+      [
+        "",
+        107526
+      ],
+      [
+        "",
+        107370
+      ],
+      [
+        "",
+        107501
+      ],
+      [
+        "",
+        107615
+      ],
+      [
+        "",
+        107692
+      ],
+      [
+        "",
+        107699
+      ],
+      [
+        "",
+        107127
+      ],
+      [
+        "11/24",
+        104340
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104408
+      ],
+      [
+        "",
+        104346
+      ],
+      [
+        "",
+        104341
+      ],
+      [
+        "",
+        104683
+      ],
+      [
+        "11/25",
+        99420
+      ],
+      [
+        "",
+        99320
+      ],
+      [
+        "",
+        99325
+      ],
+      [
+        "",
+        99803
+      ],
+      [
+        "",
+        99240
+      ],
+      [
+        "",
+        99469
+      ],
+      [
+        "",
+        100057
+      ],
+      [
+        "",
+        100515
+      ],
+      [
+        "",
+        100638
+      ],
+      [
+        "",
+        100476
+      ],
+      [
+        "",
+        100495
+      ],
+      [
+        "",
+        100993
+      ],
+      [
+        "",
+        101042
+      ],
+      [
+        "",
+        100972
+      ],
+      [
+        "",
+        101233
+      ],
+      [
+        "11/27",
+        102644
+      ],
+      [
+        "",
+        102613
+      ],
+      [
+        "",
+        102620
+      ],
+      [
+        "",
+        102435
+      ],
+      [
+        "",
+        102874
+      ],
+      [
+        "",
+        102969
+      ],
+      [
+        "",
+        103177
+      ],
+      [
+        "11/27 13:00",
+        103248
+      ]
+    ],
+    "reference": 100000,
+    "annotations": [
+      {
+        "text": "62 QQQ @ $623.71",
+        "point_index": 3,
+        "source_paths": [
+          "logs/cycles/20261120_114117_morning_reduce.json"
+        ],
+        "timestamp_basis": "associated account check, not the exact fill timestamp"
+      },
+      {
+        "text": "727 TQQQ @ $41.13",
+        "point_index": 11,
+        "source_paths": [
+          "logs/cycles/20261120_154005_evening_build.json"
+        ],
+        "timestamp_basis": "associated account check, not the exact fill timestamp"
+      }
+    ],
+    "scheduled_facts": [
+      [
+        "38",
+        "scheduled runs"
+      ],
+      [
+        "1",
+        "failures"
+      ],
+      [
+        "207s max",
+        "cycles"
+      ]
+    ]
+  },
+  {
+    "title": "What broke in the data\n→ fixes and a future candidate.",
+    "body": [
+      "Negative practice cash → use only the competition account.",
+      "Fixed overnight exposure → consider the declared 10-session volatility budget in a future version only.",
+      "No agent clock; wrong model average → desktop timing and a pinned trend.",
+      "18 regression defects found by Qoder's tests → fixed before the next session."
+    ],
+    "source": "report/data.json → failures · fixed in commit 75a9b7a · tests/ · evidence/backtest_vol_scaled.json",
+    "source_short": "Failures + volatility research · future candidate only",
+    "notes": "25 seconds. The volatility budget is a future research candidate, not a live change. Lower full-period volatility and drawdown, with higher Sharpe, come at lower annual return. The 2010–2019 drawdown is worse; the three-night path is a counterfactual, not evidence. Other rows are operational fixes; passing offline tests do not prove runtime safety.",
+    "kind": "failure_pairs",
+    "pairs": [
+      [
+        "Negative practice cash",
+        "Competition account only"
+      ],
+      [
+        "Fixed overnight exposure",
+        "Future: volatility budget"
+      ],
+      [
+        "No clock; wrong model average",
+        "Desktop timing + pinned trend"
+      ],
+      [
+        "18 regression defects · Qoder tests",
+        "Fixed before the next session"
+      ]
+    ]
+  },
+  {
+    "title": "What broke in the hand-offs\n→ what we changed.",
+    "body": [
+      "Child HTTP 401 → revise Vault bindings; root cause unproven.",
+      "Coordinator stalled twice → desktop sequences the specialists.",
+      "Executor refused missing approval → pass approval explicitly.",
+      "A refusal was called a trade → correct the record, retain the original."
+    ],
+    "source": "report/data.json → failures / corrections · handoff/reports/009–016",
+    "source_short": "Failures + corrections · reports 009–016",
+    "notes": "30 seconds. These are our strongest operational lessons. Generic model errors do not identify a provider cause. The safe refusal counts as zero orders, not a third fill.",
+    "kind": "failure_pairs",
+    "pairs": [
+      [
+        "Child HTTP 401",
+        "Revise Vault; root cause unproven"
+      ],
+      [
+        "Coordinator stalled twice",
+        "Desktop sequences specialists"
+      ],
+      [
+        "Executor: approval missing",
+        "Pass same-cycle approval explicitly"
+      ],
+      [
+        "Refusal mislabeled as trade",
+        "Correct record; retain original"
+      ]
+    ]
+  },
+  {
+    "title": "Built with Qoder:\nbuilt, deployed, tested, and said no.",
+    "body": [
+      "One owner directed Qoder through the handoff file protocol.",
+      "The owner wrote every brief and reviewed every report; Qoder built and operated.",
+      "For the hand-off script, Qoder wrote its tests, found defects, documented its contract, and hardened it in TASK019.",
+      "One limits file feeds generated prompts; the reusable Skill covers safe setup, review and pause steps."
+    ],
+    "source": "report/data.json → qoder_usage · handoff/reports/002,003,005,006,009,016,019 · risk_limits.yaml · skills/overnight-tilt-cycle/",
+    "source_short": "Qoder usage · reports 002–019 · tests · limits · Skill",
+    "notes": "20 seconds. One owner directed Qoder: he wrote every brief and reviewed every report; Qoder built and operated. For the hand-off script, Qoder wrote tests, found defects, documented its contract and subsequently hardened it in TASK019. Counts and evidence citations come from qoder_usage; missing counts are not invented. Reuse needs new account, Identity, templates and Vault.",
+    "kind": "qoder",
+    "qoder_usage": {
+      "test_count": 389,
+      "deployed_agents": 4,
+      "active_trading_agents": 3,
+      "refusals": 3,
+      "defects_found": 18,
+      "groups": [
+        {
+          "heading": "Qoder Desktop — builder and operator",
+          "text": "Qoder scaffolded the project, built signals.py and the Forward API client, created the report/deck generators and Skill package, and wrote the regression suite. It verified connection/account discovery and ran the separately authorized competition-account order-mechanics test: six submissions, four fills and two cancellations. These mechanics were not an end-to-end risk-system test. The Skill is an operations reference; cloud installation/runtime compatibility remains untested.",
+          "citations": [
+            {
+              "source_path": "handoff/reports/001.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/001.md",
+              "lines": [
+                14,
+                19,
+                20,
+                449,
+                450
+              ],
+              "excerpts": [
+                "| 1 | 完整策略及风险参数表；列出歧义、矛盾和能力限制 | 下文完整列出 YAML 参数、策略摘要、执行要求、研究局限与问题清单，没有以链接代替内容。 |",
+                "| 6 | moomoo 获取 251 根 QQQ 日线，排除当日，真实运行一次 | 已获取 251 根前复权日线，排除 2026-11-19 未完成日线后保留 250 根；以权益 100000、evening_build 运行一次，保存原始响应及实际输出，并独立复算均线和收益率。 |",
+                "| 7 | 初始化 Git、提交、排除凭据 | 已有初始化提交 `f123067`，未重新初始化。本轮补齐实现和证据另作新提交 `06a4649`，未 amend、未推送。报告依协议最后生成，不属于该代码提交。 |",
+                "| 前一阶段已创建并提交，本轮更新 | `AGENTS.md` | 保留四代理权限、所有权和问题清单；补齐 CLI run-type 说明及示例。 |",
+                "| 前一阶段已创建并提交，本轮更新 | `tools/signals.py` | 增加必填 `--run-type`，输出所选运行类型和顶层 `core_targets_usd`；保持纯离线研究边界。 |"
+              ],
+              "sha256": "b8174245ad1ef27086b332b0afd24b0d1d7c330744e668b64083aebcf7b2002c"
+            },
+            {
+              "source_path": "handoff/reports/004.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/004.md",
+              "lines": [
+                4,
+                5,
+                6,
+                7,
+                31,
+                55
+              ],
+              "excerpts": [
+                "- 先提交规划者对 `agents/executor.md` 的两行修改：`f119fee Clarify paper order parameters and prevent borrowing against buying power`；没有改写该提示词或其他受保护设计文件。",
+                "- 仅操作比赛模拟账户 `5829859`，名称 `Moomoo x Qoder AI Paper Trading Agent Challenge`，所有账户相关调用显式传入该 ID，要求 market 的调用均传 `100`。",
+                "- 完成五个订单意图：QQQ 买 1、TQQQ 买 1、TQQQ 低价买 1 后撤销、TQQQ 卖 1、QQQ 卖 1。QQQ 卖单需一次获准重挂，因此实际提交 6 笔，成交 4 笔、撤销 2 笔。",
+                "- 订单写操作仅使用 `sim_trade_input_order` 和 `sim_trade_cancel_order`；未使用修改订单、实盘、加密货币或重置工具，未操作其他账户或借款。",
+                "| order_id | 创建 ET | 最终更新 ET | 成交股数 / 均价 USD | 到成交终态秒* | 现金对账推算费用 USD |",
+                "## What I could not verify"
+              ],
+              "sha256": "ee3f630d5ca5a25f3f0c8856dbc09c8af3dc00c7031116b7429bc18ab239356c"
+            },
+            {
+              "source_path": "handoff/reports/008.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/008.md",
+              "lines": [
+                4,
+                6,
+                7,
+                15,
+                16
+              ],
+              "excerpts": [
+                "实现标准库 urllib 客户端、65 项 fake HTTP 测试和短 RUNBOOK；提交 `f427a4c`。Identity REST 创建更正了 TASK007 的管理员/UI 假设；未编辑 HUMAN_STEPS、设计文件、AGENTS 或真实账本。",
+                "- `GET /templates`（whoami 探针）：[templates/list](https://docs.qoder.com/cloud-agents/api/forward/templates/list.md)。",
+                "- `GET /identities`、`POST /identities`：[identities/list](https://docs.qoder.com/cloud-agents/api/forward/identities/list.md)、[create](https://docs.qoder.com/cloud-agents/api/forward/identities/create.md)。",
+                "`python3 -B -m unittest discover -s tests -v` 实际输出：`Ran 113 tests in 1.063s` / `OK`（65 个客户端测试 + 48 个既有回归）。完整输出及 9 份保护文件哈希检查见 `008-validation.json`，UTC `2026-11-19T17:50:47.684572+00:00`；全部保持不变。",
+                "验证包含所有命令、身份复用/冲突后只读核对、拒绝 Coordinator、凭据脱敏、分页、全局轮次结束、超时不重发、损坏块整批拒绝、四字段去重、旧记录保留、检查点失败恢复及权益不回退/不取未落盘重复行。"
+              ],
+              "sha256": "e9978b481a6bf1a8ddf665ee434e70979e7b3ab1fd60fb99316820eb13a17506"
+            },
+            {
+              "source_path": "handoff/reports/016.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/016.md",
+              "lines": [
+                18,
+                19,
+                25,
+                26,
+                43
+              ],
+              "excerpts": [
+                "- Skill ZIP：单顶层 overnight-tilt-cycle/，4 文件；UTF-8/frontmatter/链接/无穿越/字节一致/testzip 通过。",
+                "- ZIP SHA-256：8004a9bca0c5a02adae2719b896343f8ceb0ee7b11463916afbd63efdcd8691c；证据 016-skill-validation.json。",
+                "## What I could not verify",
+                "- 原生 Presentations Skill 返回 not found，演示 MCP 已断开；未安装/重连，原生 Qoder 演示导出要求未完成。",
+                "- 改写 AGENTS.md；新增 SUBMISSION.md、tests/test_run_cycle.py、tests/test_build_dashboard.py、tests/test_report_data.py。"
+              ],
+              "sha256": "d3104661d90bd2e943d7c0a57c9271e272b37476bcea547197bc2b1809aaba5f"
+            }
+          ]
+        },
+        {
+          "heading": "Qoder Cloud Agents — deployment and permissions",
+          "text": "Qoder deployed four templates; three specialist roles form the active trading pipeline. Saved Moomoo allowlists contain 14 / 19 / 11 tools for Researcher / Risk auditor / Executor, with live-account, live-order and crypto tools denied. Identity creation and Vault binding are recorded. Normal trading sequences those three roles and now adds post-execution auditor verification; risk/report runs skip Researcher, and reports never execute. The repository records two read-only auditor watches, but their creation by Qoder is unverified; TASK021 schedule summaries return active, but run inventory and reliability remain unverified. Saved policies are not proof of every effective runtime permission.",
+          "citations": [
+            {
+              "source_path": "handoff/reports/006.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/006.md",
+              "lines": [
+                12,
+                13,
+                14,
+                24,
+                25,
+                26
+              ],
+              "excerpts": [
+                "- 创建一个 Forward cloud Environment 和四个 Template，未创建 Session、计划或订单；11 步中文清单见 [HUMAN_STEPS.md](../HUMAN_STEPS.md)。",
+                "",
+                "## What I verified (with the evidence: command output, values, timestamps)",
+                "| Executor | `tmpl_e2a6d7cd572743c35a9df9d3` | `qfmodel` / `medium` | 17:08:54 / 17:09:15.035 | 3980 |",
+                "",
+                "- 四份保存的 `system` 与原文件逐字节相同，包括末尾换行：**差异 0 字节，四项 SHA-256 全相同**。创建后没有编辑模板。"
+              ],
+              "sha256": "7a15a59eac48f916b8ca124d7729128b90bc4fa4552c01d6f4d7188ffd4ca968"
+            },
+            {
+              "source_path": "handoff/reports/009.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/009.md",
+              "lines": [
+                12,
+                13,
+                14,
+                15,
+                20,
+                21,
+                22
+              ],
+              "excerpts": [
+                "| 1 | PAT 有效；取得真实 Identity；找到指定 Vault | authenticated=true；新建 idn_967d26fac17269791757a810；找到 vault_00w2l2xwkk9a8fvnf2yf / moomoo-mcp，含一个凭据元数据项；API status=unknown，不等同控制台 Active 的复验 | PASS | [009-step1.json](009-step1.json) |",
+                "| 2 | 先 dry run，再仅绑定三个子模板；四模板策略/模型/提示词不变；刷新 roster | 三子模板 Vault enabled=true；Coordinator vaults={}；与 007 比较模型、工具策略、system 及其他配置哈希均不变，只有授权 Vault 映射和服务器时间变化；roster 原样重新保存并读回 | PASS | [009-templates-before.json](009-templates-before.json)、[009-templates-after.json](009-templates-after.json) |",
+                "| 3 | 一次 QQQ 报价；账户工具拒绝或不可用 | 实际 quote_stock_quote 一次，QQQ 645.04；data_date=2026-11-19，data_time=1795122000731 ms。Researcher 报告账户工具未注册，未调用账户工具；没有实际平台拒绝事件 | PASS（限上述证据） | [009-researcher-session.json](009-researcher-session.json)、[009-researcher-events.json](009-researcher-events.json) |",
+                "| 4 | ID+名称匹配比赛账户；权益约 99997、无持仓；无下单工具 | 5829859 与 Moomoo x Qoder 名称匹配；total_asset=balance=99997.107，hold=0；positions=[]，当日 orders=[]。账户只读调用成功；列出的含 order 工具仅 quote_order_book、sim_trade_history_order_list | PASS | [009-auditor-session.json](009-auditor-session.json)、[009-auditor-events.json](009-auditor-events.json) |",
+                "实际 Identity：`idn_967d26fac17269791757a810`；Vault：`vault_00w2l2xwkk9a8fvnf2yf`。三个子模板仍为 TASK 007 原 ID；Coordinator 仍为 `tmpl_2fa348ebeaf9167fd2e125c4`。",
+                "roster POST：14:03:32.864306；返回：14:03:32.944548；saved updated_at=2026-11-20T22:03:32+08:00；读回：14:03:32.998030。三名成员均仍为普通 type=agent。",
+                "原环境未放宽。独立 Researcher/Auditor 会话成功证明这些行情/账户只读路径可用；不能据此断言所有环境出网或工具均可用。"
+              ],
+              "sha256": "68f94d643bf7d8fe500cf427aee06b1e7813cfd7c00334d9457b505f7be05da5"
+            },
+            {
+              "source_path": "handoff/reports/010.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/010.md",
+              "lines": [
+                6,
+                23,
+                33,
+                34
+              ],
+              "excerpts": [
+                "本任务明确替代“Coordinator 永不绑定 Vault”的旧规则；现在四个模板均绑定同一 Vault，但保存的工具策略、模型和 MCP server 列表保持不变。",
+                "Identity 仍为 `idn_967d26fac17269791757a810`；Vault 仍为 `vault_00w2l2xwkk9a8fvnf2yf`。仅 Coordinator 本次新增绑定，三子模板原绑定未重复修改。",
+                "### Isolation result and runtime discrepancy",
+                "唯一新会话：`sess_00w2nzxm9dybk2osotke`，最终 idle/end_turn，API total_credits=0.93（model=0.86、sandbox=0.07）。完整事件未出现 session.error；本次模型空响应重试为 0 次，可观察的重试延迟为 0 秒，但这只是简短无委派会话，不能证明多代理重试问题已解除。"
+              ],
+              "sha256": "9b98d03456184137a87a66c6f9f400a78d50dea5fc18c0d74a25b3601d12f9e7"
+            },
+            {
+              "source_path": "handoff/reports/019.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/019.md",
+              "lines": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "excerpts": [
+                "Commit `ecd56e1`: independently verify paper execution and fail closed on stale approvals; full suite green before commit; no push.",
+                "1. Added separate `verification_auditor` evidence and MATCH/MISMATCH/UNAVAILABLE account checks after every executor call, including failures. COMPLETE/HOLD mismatches become EXECUTION_MISMATCH; original approvals remain intact. Tests: VerificationTests.",
+                "2. Timeout/error/empty executor results become EXECUTION_UNKNOWN; one executor call only, followed by verification. Even MATCH never changes UNKNOWN into success. Tests: timeout/error cases and VerificationTests.",
+                "3. Ordinary hand-offs target every extra holding to zero; kill clears every held symbol. Added zeroed_positions_usd and planned_changes_usd. Tests: HoldingsTests, kill risk-check cases."
+              ],
+              "sha256": "fa2025e78614cb8c6210197d272fac2e677b771df49b0aa0e518e60f09f94f0e"
+            },
+            {
+              "source_path": "README.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/README.md",
+              "lines": [
+                60,
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "excerpts": [
+                "云端另有两个只读定时任务挂在风控审计 agent 上(它没有下单工具),作为不依赖本机的巡检:",
+                "",
+                "| 名称 | ID | 时间(美东) |",
+                "|---|---|---|",
+                "| moomoo-cloud-risk-watch | `sched_297303dd8bf66fd820fdda6e` | 周一至周五 10:30–15:30 每小时 |",
+                "| moomoo-cloud-daily-report | `sched_d25f507e33213f90356db6fb` | 周一至周五 16:20 |"
+              ],
+              "sha256": "a5265dde7b52ff684d8913c2a41118853c35c60056d1db55a7c4fab3e4908db3"
+            }
+          ]
+        },
+        {
+          "heading": "Three refusals — scope became safer",
+          "text": "TASK002 stopped an ill-defined practice rehearsal: sub-budget, equity baseline, identity checks and flatten scope conflicted. TASK003 stopped buying when negative free cash conflicted with no borrowing, despite positive buying power; it preserved holdings and did not switch accounts. TASK005 stopped deployment with unverified persistence/isolation/Identity/version prerequisites; no persistence experiment ran. Later tasks narrowed mechanics authorization, clarified cash rules and adopted stateless cloud risk with desktop evidence logs.",
+          "citations": [
+            {
+              "source_path": "handoff/reports/002.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/002.md",
+              "lines": [
+                11,
+                12,
+                13,
+                14,
+                73,
+                74
+              ],
+              "excerpts": [
+                "| Part A | 尚未修改 signals.py、测试或 AGENTS.md，未运行本轮测试，未创建提交。先决风控问题发现后按协议停止。 |",
+                "| Part B | 未查询账户、行情或调用任何订单工具；未启动研究员、独立审计员或执行员。没有审计 verdict，不能将本预检查冒充审计批准。 |",
+                "",
+                "TASK 002 已明确授权仅在练习账户 1451671 演练；这里不是要求再次泛泛确认下单意愿，而是演练风控上下文尚不足以按所引用的规则完成独立审计。",
+                "仅创建本报告 [handoff/reports/002.md](file:///Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/002.md)。未修改代码、测试、AGENTS.md、受保护设计、NEXT/PROTOCOL、任何账户状态或决策日志；未提交、推送或部署。",
+                ""
+              ],
+              "sha256": "ebb5ea06fd3ca1923663f292cb96db6288aacd4faa626867299e8b5adf4d3566"
+            },
+            {
+              "source_path": "handoff/reports/003.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/003.md",
+              "lines": [
+                36,
+                37,
+                38,
+                39,
+                40,
+                71,
+                72
+              ],
+              "excerpts": [
+                "| 账户身份 | `1451671`，`US Margin Account [Paper Trading]`，`market_id=100`，`account_type=1`；[账户列表原文](file:///Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/003-account-list.json)。 |",
+                "| balance | `-905763.374`，接口原值；[资金响应](file:///Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/003-cash-before.json)。 |",
+                "| hold / max_power_long | `0` / `2681129.252`；购买力不等于可无融资使用的现金。 |",
+                "| total_asset / long_mv | `3586892.626` / `4492656`。 |",
+                "| 原持仓 | AGX 14400 股，qty_avbl=14400；没有 QQQ 或 TQQQ；[持仓响应](file:///Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/003-positions-before.json)。 |",
+                "1. 新发现的实际执行条件：练习账户现金 balance 为负，正的 max_power_long 不能当作现金。继续新增买单会增加融资使用，与 [risk_limits.yaml:42](file:///Users/huang/AI_project/moomoo-qoder-challenge/risk_limits.yaml#L42) 的 margin_borrowing_allowed=false 及 [agents/executor.md:27](file:///Users/huang/AI_project/moomoo-qoder-challenge/agents/executor.md#L27) 的禁止融资要求不符。TASK 003 取消完整审计，但没有明确允许增加模拟融资。",
+                "2. 依 [handoff/NEXT.md:19](file:///Users/huang/AI_project/moomoo-qoder-challenge/handoff/NEXT.md#L19) 的异常停止指令，停止后只可清理任务新买股份。本任务尚未买入，故不出售 AGX、不使用重置功能、不修改账户资金，也不转到赛事账户执行。"
+              ],
+              "sha256": "a04a7e95e1f2bc1ac99cfcb1fb7bb8a69a5180379e324988bf0c78f1ffb66cae"
+            },
+            {
+              "source_path": "handoff/reports/005.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/005.md",
+              "lines": [
+                20,
+                21,
+                22,
+                23,
+                24,
+                51,
+                52
+              ],
+              "excerpts": [
+                "### Part A：持久化答案——文档结论，不是实测",
+                "| 模式或资源 | 文档支持什么 | 不可据此承诺什么 |",
+                "|---|---|---|",
+                "| `new_session` | 每次新建执行 Session，不复用此前对话上下文；按配置准备资源 | 同一 Environment 不等于同一磁盘，前次本地修改不会因此自动恢复 |",
+                "| `reuse_session` | Forward 管理固定执行 Session；保留该 Session 上下文；同一 runtime 尚存时文件通常跨 turn 保留 | 连续闲置 24 小时后磁盘可能回收；恢复会重新准备环境，未外存文件可能丢失 |",
+                "## What I could not verify",
+                "- **小型云端测试未执行：** 缺实际 business Identity，且无已配置环境/持久存储。没有伪造 ID，也没有用另一 API 层绕过。"
+              ],
+              "sha256": "a150fae8648472ef813a7c9af6a7fecc69d75a140cc44c79e6d16299043eba43"
+            },
+            {
+              "source_path": "handoff/reports/006.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/006.md",
+              "lines": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "excerpts": [
+                "- 完成 v3 本地同步：研究函数不接受权益/持仓，只输出敞口倍数；独立核心金额计算使用调用者提供的当前权益，按固定阈值减仓/归零，不产生审批。",
+                "- 先按普通配置分配并应用单票上限，再将每个金额目标减半一次；95,000 触发 derisk，92,000 优先 kill，恢复至阈值以上后按当前权益重新计算。",
+                "- 保留最终交易日“不建仓”的 null；单独的 kill 核心计算可输出零目标，未冒充全部持仓清仓或完整风控系统。",
+                "- 将 AGENTS 改为无状态云端协议；现有桌面 state/decision_log 保留为本地评审账本，不供云端读取或依赖。",
+                "- Part A 提交：`323a8f6`。Part B 配置、证据和人工清单提交：`f86c1aa`。没有 push。",
+                "- 创建一个 Forward cloud Environment 和四个 Template，未创建 Session、计划或订单；11 步中文清单见 [HUMAN_STEPS.md](../HUMAN_STEPS.md)。"
+              ],
+              "sha256": "7a15a59eac48f916b8ca124d7729128b90bc4fa4552c01d6f4d7188ffd4ca968"
+            }
+          ]
+        },
+        {
+          "heading": "18 failing cases — regression tests changed the code",
+          "text": "Qoder's regression tests exposed 18 failing cases: 14 orchestrator and four dashboard cases. Fixes landed in commit 75a9b7a during the weekend before the next scheduled session, after the first day's trades—not before all trading. No evidence establishes that any of these cases caused an actual trade defect. Qoder then hardened independent execution verification, approval age, pin/calendar checks and unknown-outcome handling in TASK019. The limits file and one Skill package remain reusable, not trading authority.",
+          "citations": [
+            {
+              "source_path": "handoff/reports/016.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/016.md",
+              "lines": [
+                8,
+                9,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "excerpts": [
+                "- `python3 -B -m unittest discover -s tests -v`：242 项，OK，18 expected failures；实际输出：016-tests.txt。",
+                "- 新增编排/仪表盘测试 78 项，报告测试 28 项；fake cloud_session、临时时钟/ROOT/日志隔离，非真实账户测试。",
+                "- 以下均为离线复现，不宣称发生了真实违规订单；18 项明细：016-expected-failures.json，按要求没有修复运行代码。",
+                "- run_cycle.py:47 粗体包含冒号的键残留 **；最小修复：冒号后消费混合空白/Markdown 装饰。",
+                "- run_cycle.py:71-75 接受 NaN/±Inf，使 224-225/271-272 比较被绕过；最小修复：外部数字解析时要求 math.isfinite。",
+                "- run_cycle.py:149-155 缺比赛开始日期下界；最小修复：拒绝 first_possible_session 之前的日期。",
+                "- run_cycle.py:246-248 derisk risk_check 总用隔夜基准；最小修复：按 auditor 规则，有 TQQQ 用隔夜，否则日内。",
+                "- run_cycle.py:242-264/280 绕过 REJECT，kill 改写为 FLATTEN，空仓也可误标 HOLD；最小修复：先验真实有效 verdict，不制造批准。",
+                "- run_cycle.py:242-272 risk_check 未复核 auditor 目标；最小修复：所有执行分支均比较目标，不只普通周期。",
+                "- run_cycle.py:247-260 风险检查可给已缩仓持仓更高目标；最小修复：无减仓需求 HOLD，按当前持仓/容差约束为 sell-only。",
+                "- build_dashboard.py:30 非对象 JSON 崩溃；最小修复：解码后检查 dict。:99 ticker 键未转义；最小修复：esc(k)。",
+                "- build_dashboard.py:71-74 对比 :89/:103，KPI 用 post-fill、曲线/行用 audit；最小修复：统一观察值及其时间/basis。"
+              ],
+              "sha256": "d3104661d90bd2e943d7c0a57c9271e272b37476bcea547197bc2b1809aaba5f"
+            },
+            {
+              "source_path": "handoff/reports/019.md",
+              "absolute_path": "/Users/huang/AI_project/moomoo-qoder-challenge/handoff/reports/019.md",
+              "lines": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                20,
+                21
+              ],
+              "excerpts": [
+                "Commit `ecd56e1`: independently verify paper execution and fail closed on stale approvals; full suite green before commit; no push.",
+                "1. Added separate `verification_auditor` evidence and MATCH/MISMATCH/UNAVAILABLE account checks after every executor call, including failures. COMPLETE/HOLD mismatches become EXECUTION_MISMATCH; original approvals remain intact. Tests: VerificationTests.",
+                "2. Timeout/error/empty executor results become EXECUTION_UNKNOWN; one executor call only, followed by verification. Even MATCH never changes UNKNOWN into success. Tests: timeout/error cases and VerificationTests.",
+                "3. Ordinary hand-offs target every extra holding to zero; kill clears every held symbol. Added zeroed_positions_usd and planned_changes_usd. Tests: HoldingsTests, kill risk-check cases.",
+                "4. Missing/nonboolean/expired pins stop ordinary trading before agent calls. Risk protection remains available without a valid trend pin. Tests: PinnedTrendTests.",
+                "5. Approval age uses the successful audit attempt's start, conservatively including its network time; negative age or age above 600 seconds stops execution. Exact boundary accepted. Tests: ApprovalFreshnessTests.",
+                "6. Both close dates must match preceding calendar sessions, including Monday and Thanksgiving; today's session_date check remains. Tests: ResearchDateTests.",
+                "7. Dashboard shows verification in Now and every row, prominent UNKNOWN/MISMATCH alerts, and independent equity/positions ahead of executor claims. Tests: four new DashboardTests.",
+                "Small additional fixes, each tested first: fully parse holdings, reject missing/partial/duplicate/inconsistent positions, normalize US. symbols, reject nonpositive closes, close local locks, recheck dedupe under lock, and let the latest cycle record govern retries.",
+                "ReplayTests replays all nine non-dry 20 November records at recorded start times; outcomes and targets unchanged. Verification uses the next recorded audit, not a newly observed historical check:",
+                "| Start ET | Outcome | QQQ / TQQQ targets USD | Verification/source ET |"
+              ],
+              "sha256": "fa2025e78614cb8c6210197d272fac2e677b771df49b0aa0e518e60f09f94f0e"
+            }
+          ]
+        }
+      ],
+      "framing": "One owner directed Qoder through handoff/ files: he wrote every brief and reviewed every report. Qoder is the builder and operator. For the hand-off script, Qoder wrote its tests, found its defects, documented its contract and later hardened it."
+    }
+  },
+  {
+    "title": "Gaps reversed the gain;\nlatest session is partial.",
+    "body": [
+      "2026-11-25: previous report → morning post-fill −$5,358.",
+      "Morning post-fill → latest HOLD (partial) $478.",
+      "Cash-reconciled fees $2; already included in account changes.",
+      "Matched FIFO round-trip benchmark cost 66.45 bp; includes timing, not pure slippage."
+    ],
+    "source": "report/data.json → operations · reviews/2026-11-25.md",
+    "source_short": "Operations review · 2026-11-25 · account-time proxies",
+    "notes": "25 seconds. Show the latest session's two account-reading proxy legs, not exact open-close attribution. Prefer independent MATCH post-execution equity. The intraday leg is partial when the evening build is absent. Fees are separate cost disclosure, already included in equity changes; do not subtract twice. Official-benchmark FIFO round trips include timing and market movement, not pure slippage.",
+    "kind": "attribution",
+    "attribution_tiles": [
+      [
+        "Overnight",
+        -5357.89
+      ],
+      [
+        "Intraday · partial",
+        477.855
+      ],
+      [
+        "Fees",
+        -2.097
+      ]
+    ],
+    "net": -4880.0350000000035,
+    "residual": null,
+    "net_caption": "2026-11-25 to latest mark −$4,880 · fees already included",
+    "attribution_note": "Account-reading proxy legs, not synchronized attribution.\nOfficial-benchmark round-trip cost 66.45 bp; timing is included."
+  },
+  {
+    "title": "Up 3.25% at the latest check.\nLoss triggers untouched.",
+    "body": [],
+    "source": "report/data.json → metrics · final numbers after the 27 Nov close",
+    "source_short": "Account metrics · sampled results, not a performance guarantee",
+    "notes": "20 seconds. Account value and return include earlier setup tests. Final numbers after the 27 Nov close. Give the short sample-size paragraph once, then invite review of design, controls and evidence.",
+    "kind": "close",
+    "cards": [
+      [
+        "Account value",
+        "$103,248"
+      ],
+      [
+        "Return since start",
+        "+3.25%"
+      ],
+      [
+        "Largest drop seen",
+        "−7.85%\nat our check times"
+      ]
+    ],
+    "paragraph": "Four overnight holds cannot confirm or refute a 6.5 bp-per-night edge. Judge this entry on its design, controls and handling of evidence.",
+    "return": 3.247862,
+    "risk_caption": "27 Nov · 13:00 ET · both loss triggers untouched"
+  }
+]

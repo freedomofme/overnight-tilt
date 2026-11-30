@@ -1,0 +1,10 @@
+{
+ "run_type": "morning_reduce",
+ "started_et": "2026-11-23T09:04:46-05:00",
+ "risk_limits_version": 6,
+ "orchestrator": "desktop tools/run_cycle.py",
+ "outcome": "NO_TRADE",
+ "reason": "outside the morning_reduce window 09:31-15:25 ET (now 09:04); use --ignore-clock for a manual run",
+ "finished_et": "2026-11-23T09:04:46-05:00",
+ "seconds": 0.0
+}

@@ -1,0 +1,101 @@
+{
+ "run_type": "evening_build",
+ "started_et": "2026-11-20T15:40:05-05:00",
+ "risk_limits_version": 6,
+ "orchestrator": "desktop tools/run_cycle.py",
+ "outcome": "EXECUTED",
+ "reason": "COMPLETE",
+ "cycle_id": "2026-11-20/evening_build",
+ "researcher": {
+  "message": "Run type: evening_build. Reply with the lines your prompt defines.",
+  "attempts": [
+   {
+    "session_id": "sess_00w3lu6rht5vkrwis4mg",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: evening_build\nsession_date: 2026-11-20\nquote_ts_ms: 1795207212247\nlast_close: 645.04\nlast_close_date: 2026-11-19\nprevious_close: 659.51\nprevious_close_date: 2026-11-18\nprior_day_gain: -0.02194\ntrend_on: true\nskip_intraday: false\ncore_target_exposure: 1.30\ndata_problems: none"
+   }
+  ]
+ },
+ "research": {
+  "run_type": "evening_build",
+  "session_date": "2026-11-20",
+  "quote_ts_ms": "1795207212247",
+  "last_close": "645.04",
+  "last_close_date": "2026-11-19",
+  "previous_close": "659.51",
+  "previous_close_date": "2026-11-18",
+  "prior_day_gain": "-0.02194",
+  "trend_on": "true",
+  "skip_intraday": "false",
+  "core_target_exposure": "1.30",
+  "data_problems": "none"
+ },
+ "prior_day_gain": -0.021941,
+ "exposure": 1.3,
+ "auditor": {
+  "message": "Run type: evening_build.\nrun_type: evening_build\nsession_date: 2026-11-20\nquote_ts_ms: 1795207212247\nlast_close: 645.04\nlast_close_date: 2026-11-19\nprevious_close: 659.51\nprevious_close_date: 2026-11-18\nprior_day_gain: -0.02194\ntrend_on: true\nskip_intraday: false\ncore_target_exposure: 1.30\ndata_problems: none",
+  "attempts": [
+   {
+    "session_id": "sess_00w3lv2nn3o5c4s9j3kc",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: evening_build\nsession_date: 2026-11-20\nquote_ts_ms: 1795207226764\nmarket_state: AFTERNOON\nverdict: APPROVE\nreason: within_limits\ntarget_QQQ_usd: 39000\ntarget_TQQQ_usd: 29980.45\nequity: 99185.653\ncash: 61325.973\npositions: QQQ 62 sh 37860.92 usd\nrisk_mode: normal"
+   }
+  ]
+ },
+ "audit": {
+  "run_type": "evening_build",
+  "session_date": "2026-11-20",
+  "quote_ts_ms": "1795207226764",
+  "market_state": "AFTERNOON",
+  "verdict": "APPROVE",
+  "reason": "within_limits",
+  "target_qqq_usd": "39000",
+  "target_tqqq_usd": "29980.45",
+  "equity": "99185.653",
+  "cash": "61325.973",
+  "positions": "QQQ 62 sh 37860.92 usd",
+  "risk_mode": "normal"
+ },
+ "verdict": "APPROVE",
+ "equity": 99185.653,
+ "risk_mode_reported": "normal",
+ "risk_mode": "normal",
+ "targets_usd": {
+  "QQQ": 39000.0,
+  "TQQQ": 29980.45
+ },
+ "executor": {
+  "message": "cycle_id: 2026-11-20/evening_build\nRisk auditor approval for this cycle, copied unchanged from the auditor's reply and re-checked in code:\nverdict: APPROVE\nreason: within_limits\nrisk_mode: normal\nequity: 99185.653\ntarget_QQQ_usd: 39000.00\ntarget_TQQQ_usd: 29980.45",
+  "attempts": [
+   {
+    "session_id": "sess_00w3lw4llkr9cjay901u",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "order: TQQQ BUY qty=727 limit=41.21 status=FILLED filled_qty=727 fill_price=41.13 order_id=3129977 bid=41.20 ask=41.21 quote_ts_ms=1795207259912\ncash_after: 31423.473\nequity_after: 99233.583\npositions_after: QQQ 62; TQQQ 727\nbatch_status: COMPLETE"
+   }
+  ]
+ },
+ "execution_text": "order: TQQQ BUY qty=727 limit=41.21 status=FILLED filled_qty=727 fill_price=41.13 order_id=3129977 bid=41.20 ask=41.21 quote_ts_ms=1795207259912\ncash_after: 31423.473\nequity_after: 99233.583\npositions_after: QQQ 62; TQQQ 727\nbatch_status: COMPLETE",
+ "execution": {
+  "batch_status": "COMPLETE",
+  "cash_after": "31423.473",
+  "equity_after": "99233.583",
+  "positions_after": "QQQ 62; TQQQ 727"
+ },
+ "orders": [
+  "order: TQQQ BUY qty=727 limit=41.21 status=FILLED filled_qty=727 fill_price=41.13 order_id=3129977 bid=41.20 ask=41.21 quote_ts_ms=1795207259912"
+ ],
+ "finished_et": "2026-11-20T15:41:29-05:00",
+ "seconds": 84.3
+}

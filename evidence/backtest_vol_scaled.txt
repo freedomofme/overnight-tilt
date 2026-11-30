@@ -1,0 +1,64 @@
+VOLATILITY BUDGET — OFFLINE RESEARCH, NO ORDERS OR LIVE RULE CHANGE
+
+Source: saved moomoo forward-adjusted regular daily QQQ bars; 1999-03-10–2026-11-24; 6972 bars.
+Fixed baseline recomputed on the same data. Annual return = mean daily return ×252 (not CAGR).
+
+| Period | Rule | Annual return | Volatility | Sharpe | MDD | Six-session p5 / p95 / worst |
+|---|---|---:|---:|---:|---:|---|
+| 1999-2026 | fixed_1p30_0p40 | 16.96% | 14.81% | 1.145 | -31.83% | -2.68% / 3.64% / -21.72% |
+| 1999-2026 | vol10 | 15.09% | 12.00% | 1.258 | -24.33% | -2.50% / 3.25% / -13.83% |
+| 1999-2026 | vol20 | 15.22% | 12.22% | 1.246 | -22.16% | -2.49% / 3.24% / -13.83% |
+| 1999-2009 | fixed_1p30_0p40 | 14.62% | 12.94% | 1.130 | -20.32% | -2.08% / 3.44% / -11.42% |
+| 1999-2009 | vol10 | 12.62% | 10.43% | 1.211 | -18.33% | -1.99% / 3.00% / -9.40% |
+| 1999-2009 | vol20 | 12.68% | 10.52% | 1.206 | -17.61% | -1.99% / 2.99% / -9.22% |
+| 2010-2019 | fixed_1p30_0p40 | 15.85% | 12.98% | 1.222 | -19.28% | -2.72% / 3.09% / -13.83% |
+| 2010-2019 | vol10 | 14.84% | 11.89% | 1.248 | -24.33% | -2.63% / 2.88% / -13.83% |
+| 2010-2019 | vol20 | 15.20% | 12.05% | 1.261 | -22.16% | -2.54% / 2.86% / -13.83% |
+| 2020-2026 | fixed_1p30_0p40 | 22.23% | 19.36% | 1.148 | -31.83% | -3.37% / 4.45% / -21.72% |
+| 2020-2026 | vol10 | 19.34% | 14.26% | 1.356 | -18.94% | -2.93% / 3.93% / -11.19% |
+| 2020-2026 | vol20 | 19.23% | 14.69% | 1.309 | -18.80% | -2.97% / 3.96% / -11.21% |
+
+Independent one-night sizing illustrations: logged equity resets each night; real official QQQ/TQQQ prices; no fees/tolerance.
+| Night | Rule | Sigma | Overnight weight | QQQ / TQQQ targets | Whole shares QQQ / TQQQ | Next-open equity |
+|---|---|---:|---:|---|---|---:|
+| 2026-11-20 | fixed_1p30_0p40 | NA (fixed) | 1.300000 | $39000.00 / $29980.45 | 64 / 727 | $108723.318 |
+| 2026-11-20 | vol10 | 1.231% | 0.844851 | $39000.00 / $14932.35 | 64 / 362 | $105462.043 |
+| 2026-11-20 | vol20 | 1.209% | 0.860414 | $39000.00 / $15446.90 | 64 / 374 | $105569.263 |
+| 2026-11-23 | fixed_1p30_0p40 | NA (fixed) | 1.300000 | $39000.00 / $33633.01 | 59 / 684 | $105263.079 |
+| 2026-11-23 | vol10 | 2.749% | 0.378380 | $39000.00 / $573.06 | 59 / 11 | $106938.849 |
+| 2026-11-23 | vol20 | 2.123% | 0.489762 | $39000.00 / $4568.54 | 59 / 93 | $106734.669 |
+| 2026-11-24 | fixed_1p30_0p40 | NA (fixed) | 1.300000 | $39000.00 / $32243.41 | 61 / 698 | $99949.741 |
+| 2026-11-24 | vol10 | 2.805% | 0.370727 | $38706.79 / $0.00 | 60 / 0 | $103146.661 |
+| 2026-11-24 | vol20 | 2.173% | 0.478507 | $39000.00 / $3653.29 | 61 / 79 | $102766.191 |
+
+Three-night SEQUENTIAL ideal-weight account paths (different model; no cap/ETF tracking/fees):
+fixed_1p30_0p40: common initial $99538.653 → Nov25 OPEN $102366.977; change $2828.324.
+  2026-11-20: QQQ-equivalent $129400.249; factor 1.000000; next open $109646.951; next close $109346.505.
+  2026-11-23: QQQ-equivalent $142150.456; factor 1.000000; next open $106946.871; next close $106946.871.
+  2026-11-24: QQQ-equivalent $139030.933; factor 1.000000; next open $102366.977; next close NA (unfinished session excluded).
+vol10: common initial $99538.653 → Nov25 OPEN $103950.946; change $4412.293.
+  2026-11-20: QQQ-equivalent $84095.282; factor 0.649885; next open $106107.884; next close $105912.629.
+  2026-11-23: QQQ-equivalent $40075.180; factor 0.291061; next open $105236.122; next close $105236.122.
+  2026-11-24: QQQ-equivalent $39013.851; factor 0.285174; next open $103950.946; next close NA (unfinished session excluded).
+vol20: common initial $99538.653 → Nov25 OPEN $103495.919; change $3957.266.
+  2026-11-20: QQQ-equivalent $85644.419; factor 0.661857; next open $106228.897; next close $106030.045.
+  2026-11-23: QQQ-equivalent $51929.531; factor 0.376740; next open $105153.426; next close $105153.426.
+  2026-11-24: QQQ-equivalent $50316.619; factor 0.368082; next open $103495.919; next close NA (unfinished session excluded).
+
+Observed post-build holdings (not the ideal close-sizing quantities):
+2026-11-20: QQQ 62; TQQQ 727; source logs/cycles/20261120_154005_evening_build.json.
+2026-11-23: QQQ 59; TQQQ 678; source logs/cycles/20261123_154005_evening_build.json.
+2026-11-24: QQQ 61; TQQQ 706; source logs/cycles/20261124_154004_evening_build.json.
+
+Lower observed risk and higher full-period Sharpe support considering the pre-declared 10-session rule in a future version; not an out-of-sample validation.
+Vol10 has a worse maximum drawdown than fixed exposure in 2010-2019; lower full-period risk is not universal improvement.
+Execution timing costs, permissions, cancellations, wrong data/trend, sudden unobserved gaps and exact broker risk enforcement remain separate problems. No trading rule was changed.
+
+- Moomoo forward-adjusted daily bars replace unavailable Yahoo inputs; the fixed baseline is recomputed on the SAME source, not spliced with archived Yahoo statistics.
+- Requested regular-session adjustment is not independently certified; exchange-calendar completeness remains unverified. No missing session or pre-inception price is invented.
+- Historical model preserves prior-close SMA50>SMA200, strict >1.5% prior-gain intraday skip, additive daily exposure returns, sample volatility and linear six-session quantiles.
+- No costs, ETF tracking, whole shares, cash/ticker caps, tolerance, derisk/kill, approvals, cancellation or remote execution in the historical or sequential ideal-weight model.
+- Per-night sizing illustrations separately use logged pre-build equity, the unchanged QQQ cap/3x TQQQ arithmetic and REAL unadjusted official QQQ/TQQQ prices, never QQQ/3. They reset capital each night; they are not a compounded portfolio replay.
+- Per-night whole-share illustrations assume ideal completed-close sizing and next-open marks, no fees or rebalance tolerance; they are not executable orders or a claim about reproducible fills.
+- Three-night sequential ideal-weight paths use a common logged close-associated starting equity, not observed alternative performance. Their final point is Nov25 OPEN only; no unfinished close enters the backtest.
+- Only the pre-declared 10-session rule and 20-session variation are evaluated. Lower ex-post risk does not establish an out-of-sample edge or remove gap/model/permission/execution failures.

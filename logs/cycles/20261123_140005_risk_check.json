@@ -1,0 +1,42 @@
+{
+ "run_type": "risk_check",
+ "started_et": "2026-11-23T14:00:05-05:00",
+ "risk_limits_version": 6,
+ "orchestrator": "desktop tools/run_cycle.py",
+ "outcome": "HOLD",
+ "reason": "equity above both risk levels",
+ "cycle_id": "2026-11-23/risk_check",
+ "auditor": {
+  "message": "Run type: risk_check.",
+  "attempts": [
+   {
+    "session_id": "sess_00we2aaa79b7kwzqcgt7",
+    "stop_reason": {
+     "type": "end_turn"
+    },
+    "error": null,
+    "retries_seen": 0,
+    "text": "run_type: risk_check\nsession_date: 2026-11-23\nquote_ts_ms: 1795460413240\nmarket_state: AFTERNOON\nverdict: APPROVE\nreason: within_limits\nequity: 107370.369\ncash: 67147.869\npositions: QQQ 62 sh 40225.6 usd\nrisk_mode: normal",
+    "started_et": "2026-11-23T14:00:05.173302-05:00"
+   }
+  ]
+ },
+ "audit": {
+  "run_type": "risk_check",
+  "session_date": "2026-11-23",
+  "quote_ts_ms": "1795460413240",
+  "market_state": "AFTERNOON",
+  "verdict": "APPROVE",
+  "reason": "within_limits",
+  "equity": "107370.369",
+  "cash": "67147.869",
+  "positions": "QQQ 62 sh 40225.6 usd",
+  "risk_mode": "normal"
+ },
+ "verdict": "APPROVE",
+ "equity": 107370.369,
+ "risk_mode_reported": "normal",
+ "risk_mode": "normal",
+ "finished_et": "2026-11-23T14:00:35-05:00",
+ "seconds": 30.1
+}
