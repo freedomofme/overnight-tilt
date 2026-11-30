@@ -68,7 +68,7 @@ class PitchDesignTests(unittest.TestCase):
         cls.out = Path(temp.name)
         with patch("socket.socket.connect", side_effect=AssertionError("Network forbidden")):
             pitch.build(cls.slides, cls.out)
-        cls.deck = Presentation(cls.out / "overnight-tilt-draft.pptx")
+        cls.deck = Presentation(cls.out / "overnight-tilt.pptx")
         cls.preview = (cls.out / "pitch-preview.html").read_text()
 
     def test_canvas_and_all_primitive_bounds_respect_safe_margins(self):
@@ -312,7 +312,7 @@ class PitchDesignTests(unittest.TestCase):
 
     def test_native_chart_package_has_explicit_legible_font_sizes(self):
         ns = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
-        with zipfile.ZipFile(self.out / "overnight-tilt-draft.pptx") as archive:
+        with zipfile.ZipFile(self.out / "overnight-tilt.pptx") as archive:
             for name in archive.namelist():
                 if not re.match(r"ppt/charts/chart\d+\.xml$", name):
                     continue

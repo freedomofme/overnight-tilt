@@ -49,7 +49,7 @@
     "contrast_floor": "3:1 for large text; 4.4:1 for smaller text, retaining the prescribed muted-on-page palette (4.43:1). Not a WCAG certification."
   },
   "source_sha256": {
-    "report/overnight-tilt-draft.pptx": "1923ea74fa4f15ef5bcecf451b60649ccf4a6bfee5a862bc122842c931acd0f0",
+    "report/overnight-tilt.pptx": "1923ea74fa4f15ef5bcecf451b60649ccf4a6bfee5a862bc122842c931acd0f0",
     "report/pitch-preview.html": "0dc0290638ca806bef695d46dd2f5463ced01af4d8cd3052b822e9d1e6299ca6",
     "report/pitch-content.json": "7fe73c7b85f081fc31feaba4817398a318efac4cb82ccfc03938c912eaa58a82",
     "report/data.json": "2820e63241db2c7ff0ba7cac072e6f2fbb5b59efaac8ad6aa141bba27af653d3"

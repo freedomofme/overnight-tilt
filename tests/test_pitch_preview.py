@@ -117,7 +117,7 @@ class PitchPreviewTests(unittest.TestCase):
     def test_preview_does_not_import_pptx_or_replace_existing_deck(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            deck = output / "overnight-tilt-draft.pptx"
+            deck = output / "overnight-tilt.pptx"
             deck.write_bytes(b"historical editable deck")
             with patch.dict(sys.modules, {"pptx": None}), patch("socket.socket.connect", side_effect=AssertionError("network forbidden")):
                 pitch.build_preview(self.slides, output)

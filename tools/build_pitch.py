@@ -532,7 +532,7 @@ def build(slides, out):
         for node in layout["nodes"]:
             _pptx_node(slide, node)
         slide.notes_slide.notes_text_frame.text = item["notes"]
-    presentation.save(out / "overnight-tilt-draft.pptx")
+    presentation.save(out / "overnight-tilt.pptx")
     build_preview(slides, out, native_rebuilt=True)
 
 

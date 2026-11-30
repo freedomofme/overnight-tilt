@@ -1,0 +1,11 @@
+{
+  "equity": 103247.862,
+  "equity_as_of_et": "2026-11-27T16:15:18-05:00",
+  "halt_reason": null,
+  "peak_equity": 100000,
+  "start_of_day_equity": 100000,
+  "risk_mode": "normal",
+  "reversal_positions": [],
+  "last_cycle": "2026-11-27/daily_report",
+  "last_outcome": "REPORTED"
+}
