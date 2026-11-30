@@ -1,10 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overnight Tilt — Moomoo x Qoder</title>
-<style>body{font:17px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:760px;margin:48px auto;padding:0 16px;color:#14213D;background:#F7F5EF}a{color:#1F7A7A}h1{font-size:30px;margin-bottom:4px}.muted{color:#6B7280;font-size:14px}li{margin:8px 0}</style></head>
-<body><h1>Overnight Tilt</h1><p class="muted">Moomoo x Qoder AI Trading Agent Challenge · paper trading · 19–27 Nov 2026</p>
-<p>More Nasdaq exposure overnight, less during the day. Three Qoder cloud agents with separate tool permissions research, audit and execute; code re-checks every target before any order. Final account value $103,248, +3.2% (QQQ held over the same window: about +0.7%).</p>
-<ul>
-<li><a href="report/pitch-preview.html"><b>Presentation (web)</b></a> · <a href="report/overnight-tilt.pptx">download PPTX</a></li>
-<li><a href="report/index.html"><b>Full report</b></a>: strategy, evidence, risk limits, every cycle, what failed and why</li>
-<li><a href="https://github.com/freedomofme/overnight-tilt/blob/main/docs/DIRECTING_QODER.md">How I directed Qoder</a></li>
-<li><a href="https://github.com/freedomofme/overnight-tilt">Runnable agent package (GitHub)</a> · start with <code>SUBMISSION.md</code></li>
-</ul></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight Tilt · Moomoo x Qoder</title>
+<meta name="description" content="A Qoder-built, three-agent paper-trading system: Nasdaq exposure held overnight, not intraday. +3.2% vs +0.7% for QQQ.">
+<style>
+:root{--bg:#0B1220;--bg2:#111a2e;--card:#141f36;--ink:#EEF2F8;--mute:#9AA6BC;--line:#22304d;--accent:#2FD3B4;--amber:#F2A93B;--red:#F07167;--chip:#1b2742}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F7F5EF;--bg2:#EFEBE1;--card:#FFFFFF;--ink:#14213D;--mute:#5E6878;--line:#E2DED3;--accent:#1F7A7A;--amber:#C9741A;--red:#C0392B;--chip:#EEF2F2}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(1200px 500px at 80% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),var(--bg);padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:760px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.btn{padding:11px 18px;border-radius:10px;font-weight:700;border:1px solid var(--line);color:var(--ink);background:var(--card)}.btn.p{background:var(--accent);color:#06221d;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:34px 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.kpi b{display:block;font-size:30px;letter-spacing:-.02em}.kpi span{color:var(--mute);font-size:13px}
+.up{color:var(--accent)}
+section{padding:54px 0;border-bottom:1px solid var(--line)}h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+svg{width:100%;height:auto;display:block}.eq{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}.dot{fill:var(--accent)}
+.g{stroke:var(--line)}.g0{stroke:var(--mute);stroke-dasharray:4 4}.gw{stroke:var(--amber);stroke-dasharray:5 5}.gk{stroke:var(--red);stroke-dasharray:5 5}
+.ax{fill:var(--mute);font-size:12px}.axw{fill:var(--amber);font-size:12px;font-weight:600}.axk{fill:var(--red);font-size:12px;font-weight:600}.lab{fill:var(--ink);font-size:13px;font-weight:700}
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.r h3{margin:6px 0 8px;font-size:19px}.w{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--accent)}
+.r ul{margin:0;padding-left:18px;color:var(--mute)}.r li{margin:5px 0}.r li b{color:var(--ink)}
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.role{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.role .hd{padding:10px 14px;font-weight:800;background:color-mix(in srgb,var(--accent) 18%,var(--card))}.role .bd{padding:12px 14px;color:var(--mute);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.arr{align-self:center;color:var(--accent);font-weight:800;font-size:22px;text-align:center}
+.verify{margin-top:12px;border:1px dashed var(--accent);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:14px}
+.fail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fb{border-left:4px solid var(--amber)}.fg{border-left:4px solid var(--accent)}
+.fail .card{padding:14px 16px;font-size:15px}.fail .card small{display:block;color:var(--mute);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:13px}
+.mine td{color:var(--ink);font-weight:700}.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+@media (max-width:760px){.arch{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.fail{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap">
+<div class="eyebrow">Moomoo × Qoder AI Trading Agent Challenge · paper trading · 19–27 Nov 2026</div>
+<h1>Overnight Tilt</h1>
+<p class="lead">Hold Nasdaq risk when it pays, overnight, and step back during the day. Three Qoder cloud agents with separate permissions research, approve and trade; code re-checks every number before any order goes out.</p>
+<div class="cta"><a class="btn p" href="report/pitch-preview.html">View the deck</a><a class="btn" href="report/index.html">Full report</a><a class="btn" href="https://github.com/freedomofme/overnight-tilt">Agent package on GitHub</a><a class="btn" href="report/overnight-tilt.pptx">Download PPTX</a></div>
+<div class="kpis">
+<div class="kpi"><b class="up">+3.2%</b><span>account return · $103,248 final</span></div>
+<div class="kpi"><b>4.6×</b><span>QQQ held over the same window: +0.7%</span></div>
+<div class="kpi"><b>0.4×</b><span>intraday exposure · most of the day near-flat</span></div>
+<div class="kpi"><b>8 / 8</b><span>executions independently verified against the account</span></div>
+<div class="kpi"><b>0</b><span>duplicated orders · 47 cycles logged, including the ones that did not trade</span></div>
+</div></div></header>
+
+<section><div class="wrap">
+<h2>Risk-adjusted return</h2><p class="sub">Every reading of the competition account, one point per cycle. The loss rules were never needed.</p>
+<div class="card"><svg viewBox="0 0 900 300" role="img" aria-label="Account value through the competition">
+<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+<line x1="64" x2="884" y1="133.7" y2="133.7" class="g0"/><text x="56" y="137.7" text-anchor="end" class="ax">$100k</text><line x1="64" x2="884" y1="196.8" y2="196.8" class="gw"/><text x="56" y="200.8" text-anchor="end" class="ax">$95k</text><line x1="64" x2="884" y1="234.7" y2="234.7" class="gk"/><text x="56" y="238.7" text-anchor="end" class="ax">$92k</text><line x1="64" x2="884" y1="70.5" y2="70.5" class="g"/><text x="56" y="74.5" text-anchor="end" class="ax">$105k</text><line x1="64" x2="884" y1="20.0" y2="20.0" class="g"/><text x="56" y="24.0" text-anchor="end" class="ax">$109k</text><line x1="64.0" x2="64.0" y1="20" y2="260" class="g"/><text x="68.0" y="278" class="ax">Fri 20</text><line x1="235.6" x2="235.6" y1="20" y2="260" class="g"/><text x="239.6" y="278" class="ax">Mon 23</text><line x1="426.3" x2="426.3" y1="20" y2="260" class="g"/><text x="430.3" y="278" class="ax">Tue 24</text><line x1="598.0" x2="598.0" y1="20" y2="260" class="g"/><text x="602.0" y="278" class="ax">Wed 25</text><line x1="788.7" x2="788.7" y1="20" y2="260" class="g"/><text x="792.7" y="278" class="ax">Fri 27</text><polygon points="64.0,260.0 64.0,133.7 83.1,133.9 102.1,134.5 121.2,133.5 140.3,136.2 159.3,135.3 178.4,140.9 197.5,143.4 216.6,139.5 235.6,41.8 254.7,38.7 273.8,39.1 292.8,37.8 311.9,37.9 331.0,38.6 350.0,40.6 369.1,38.9 388.2,36.4 407.3,43.7 426.3,78.0 445.4,78.0 464.5,78.0 483.5,78.0 502.6,78.0 521.7,78.0 540.7,78.0 559.8,78.9 578.9,74.5 598.0,142.2 617.0,136.2 636.1,143.3 655.2,140.4 674.2,133.0 693.3,127.2 712.4,125.6 731.4,127.4 750.5,121.4 769.6,118.1 788.7,100.6 807.7,102.9 826.8,97.4 845.9,96.2 864.9,93.5 884.0,92.7 884.0,260.0" fill="url(#fill)"/><polyline points="64.0,133.7 83.1,133.9 102.1,134.5 121.2,133.5 140.3,136.2 159.3,135.3 178.4,140.9 197.5,143.4 216.6,139.5 235.6,41.8 254.7,38.7 273.8,39.1 292.8,37.8 311.9,37.9 331.0,38.6 350.0,40.6 369.1,38.9 388.2,36.4 407.3,43.7 426.3,78.0 445.4,78.0 464.5,78.0 483.5,78.0 502.6,78.0 521.7,78.0 540.7,78.0 559.8,78.9 578.9,74.5 598.0,142.2 617.0,136.2 636.1,143.3 655.2,140.4 674.2,133.0 693.3,127.2 712.4,125.6 731.4,127.4 750.5,121.4 769.6,118.1 788.7,100.6 807.7,102.9 826.8,97.4 845.9,96.2 864.9,93.5 884.0,92.7" class="eq"/>
+<circle cx="884.0" cy="92.7" r="5" class="dot"/><text x="876.0" y="80.7" text-anchor="end" class="lab">$103,248 final</text>
+<text x="884" y="190.8" text-anchor="end" class="axw">$95k · targets halve</text><text x="884" y="228.7" text-anchor="end" class="axk">$92k · flatten</text>
+<text x="70" y="127.7" class="ax">$100k start</text></svg></div>
+<table style="margin-top:18px"><thead><tr><th>Over the same window</th><th class="num">Return</th><th class="num">Exposure during the day</th><th class="num">Lowest reading vs. start</th></tr></thead><tbody>
+<tr class="mine"><td>Overnight Tilt (this account)</td><td class="num">+3.2%</td><td class="num">0.4× (0× after a big up day)</td><td class="num">−0.8%</td></tr>
+<tr><td>Buy and hold QQQ</td><td class="num">+0.7%</td><td class="num">1.0×</td><td class="num">−5.7% (20 Nov close)</td></tr>
+</tbody></table>
+<p class="sub" style="margin-top:12px">Backtest of the same exposure rule, 2010–2026: Sharpe 1.18 against 0.91 for buy and hold and 0.84 for maximum leverage. Four overnight holds cannot prove an edge, and we say so in the report.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>How the system trades</h2><p class="sub">Arithmetic lives in code; judgement lives in the agents. A mismatch anywhere means no trade.</p>
+<div class="arch">
+<div class="role"><div class="hd">Researcher</div><div class="bd"><span class="badge">market data only</span><br>Reads quotes and daily bars, reports yesterday's move and the target exposure.</div></div>
+<div class="arr">→</div>
+<div class="role"><div class="hd">Risk auditor</div><div class="bd"><span class="badge">reads account · no order tools</span><br>Reads live equity and positions, converts exposure to dollar targets, approves or rejects.</div></div>
+<div class="arr">→</div>
+<div class="role"><div class="hd">Executor</div><div class="bd"><span class="badge">paper orders only</span><br>Trades the difference with limit orders, then the account is read again to verify.</div></div>
+</div>
+<div class="verify">✓ Code recomputes the exposure and every dollar target before the hand-off &nbsp;·&nbsp; ✓ Live-trading and crypto tools denied on every agent &nbsp;·&nbsp; ✓ Halve all targets at $95,000, sell everything at $92,000, checked every hour from the live account &nbsp;·&nbsp; ✓ A read-only cloud watch runs on its own schedule</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Against the judging criteria</h2><p class="sub">Where to find the evidence for each part of the score.</p>
+<div class="rubric">
+<div class="card r"><span class="w">25% · Risk-adjusted return</span><h3>+3.2%, mostly out of the market by day</h3><ul><li><b>4.6×</b> the QQQ return with less than half its daytime exposure</li><li>Lowest reading <b>−0.8%</b> from start; never near the $95k trigger</li><li>Per-session overnight / intraday split in the <a href="report/index.html">report</a></li></ul></div>
+<div class="card r"><span class="w">30% · Qoder & Qoder Cloud Agents</span><h3>Built, deployed, tested and operated by Qoder</h3><ul><li><b>4</b> Forward templates, per-agent tool policies (14 / 19 / 11 tools)</li><li><b>389</b> tests, an API client, a reusable Skill, the report and deck generators</li><li><b>21</b> written tasks; Qoder refused <b>3</b> unsafe ones and found <b>18</b> defects before they could reach a trade · <a href="https://github.com/freedomofme/overnight-tilt/blob/main/docs/DIRECTING_QODER.md">how I directed it</a></li></ul></div>
+<div class="card r"><span class="w">30% · Strategy & risk design</span><h3>One tested edge, hard limits, no memory to lose</h3><ul><li>Thesis from 28 years of data: QQQ's gain comes from close to open (t = 5.1)</li><li>Stateless loss rules, $39k per-ticker cap, no borrowing, shorts or options</li><li>We wrote down what we refused to trade and why · <a href="https://github.com/freedomofme/overnight-tilt/blob/main/STRATEGY.md">STRATEGY.md</a></li></ul></div>
+<div class="card r"><span class="w">15% · Reusability & documentation</span><h3>Fork it and run it</h3><ul><li>One limits file feeds every agent prompt; change a number, rebuild, redeploy</li><li>Installable Skill package, runbook, setup steps, every cycle logged</li><li>Start with <a href="https://github.com/freedomofme/overnight-tilt/blob/main/SUBMISSION.md">SUBMISSION.md</a></li></ul></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>What failed, and what we changed</h2><p class="sub">Every failure is on record in Qoder's reports. Each one made the system simpler or safer.</p>
+<div class="fail">
+<div class="card fb"><small>Failed</small>Cloud files did not persist between scheduled runs</div><div class="card fg"><small>Changed</small>Loss rules that need no memory, read live every run</div>
+<div class="card fb"><small>Failed</small>Agents have no clock; a model mis-averaged 250 prices</div><div class="card fg"><small>Changed</small>Time from live quotes; arithmetic moved into tested code</div>
+<div class="card fb"><small>Failed</small>A coordinator agent stalled mid-cycle</div><div class="card fg"><small>Changed</small>Hand-offs in code; three specialist agents, each verified</div>
+<div class="card fb"><small>Failed</small>An executor session errored after its order had filled</div><div class="card fg"><small>Changed</small>Recorded as unknown, account re-read, no duplicate order</div>
+<div class="card fb"><small>Failed</small>Fixed 1.3× overnight exposure took two volatile nights in full</div><div class="card fg"><small>Changed</small>Volatility-scaled sizing tested: Sharpe 1.26 vs 1.15, max drawdown −24% vs −32% (1999–2026)</div>
+</div></div></section>
+
+<footer><div class="wrap">Paper trading with simulated funds; results do not predict live returns. · <a href="report/index.html">Report</a> · <a href="report/pitch-preview.html">Deck</a> · <a href="https://github.com/freedomofme/overnight-tilt">GitHub</a></div></footer>
+</body></html>
